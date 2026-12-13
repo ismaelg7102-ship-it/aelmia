@@ -664,6 +664,8 @@ object-fit: cover;
 flex-shrink: 0;
 box-shadow: 0 6px 16px rgba(0,0,0,0.5);
 background: #222;
+position: relative;
+z-index: 2;
 }
 #ytPlayerWrap {
 width: 84px;
@@ -672,15 +674,19 @@ border-radius: 12px;
 overflow: hidden;
 flex-shrink: 0;
 background: #000;
-position: relative;
-display: none;
-margin-top: 10px;
+position: absolute;
+opacity: 0.01;
+pointer-events: none;
+margin-top: 0;
+z-index: 1;
 }
 #ytPlayer {
 width: 84px;
 height: 84px;
 display: block;
 border: 0;
+opacity: 0.01;
+pointer-events: none;
 }
 #repInfoMini {
 flex: 1;
@@ -911,9 +917,9 @@ width: 340px;
 <p id="plataformaActual" style="font-size:11px;color:#aaa;margin:4px 0 8px">Tu música, acá</p>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
 <button class="plataformaBtn activo" id="btnPlatLibre" onclick="elegirPlataforma('libre')">En LIBRE</button>
-<button class="plataformaBtn" id="btnPlatSpotify" onclick="elegirPlataforma('spotify')">Spotify</button>
-<button class="plataformaBtn" id="btnPlatYTMusic" onclick="elegirPlataforma('ytmusic')">YouTube Music</button>
-<button class="plataformaBtn" id="btnPlatApple" onclick="elegirPlataforma('apple')">Apple Music</button>
+<button class="plataformaBtn" id="btnPlatSpotify" onclick="abrirAppExterna('spotify')">Spotify</button>
+<button class="plataformaBtn" id="btnPlatYTMusic" onclick="abrirAppExterna('ytmusic')">YouTube Music</button>
+<button class="plataformaBtn" id="btnPlatApple" onclick="abrirAppExterna('apple')">Apple Music</button>
 </div>
 <div id="reproductor">
 <img id="repImg" src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Carátula">
@@ -927,9 +933,9 @@ width: 340px;
 <button class="btnMiniMusica" onclick="siguienteMusica()">⏭</button>
 <button class="btnMiniMusica" onclick="pararMusica()">✕</button>
 </div>
-</div>
 <div id="ytPlayerWrap">
 <div id="ytPlayer"></div>
+</div>
 </div>
 <button class="voz" style="margin-top:10px" onclick="toggleCajonMusica()">Cerrar ▸</button>
 </div>
@@ -1059,7 +1065,7 @@ width: 340px;
 <button class="btnContactosToggle" onclick="toggleContactos('')"><span id="contactosBtn">📞 Mis contactos (0 vinculados) ▾</span><span>▾</span></button>
 <div id="contactosOcultos" class="contactosOcultos">
 <input class="buscadorContactos" id="buscadorContactos" placeholder="🔍 Buscar contacto..." oninput="filtrarContactos(this.value, '')">
-<p id="contactosCount" style="color:#aaa;font-size:12px">0 contactos vinculados</p>
+<p id="contactosCount" style="font-size:12px;color:#aaa">0 contactos vinculados</p>
 <div id="contactosLista"></div>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
 <button class="voz" onclick="vincularGoogleContactos()">Vincular Google</button>
@@ -1138,7 +1144,7 @@ width: 340px;
 <div id="chat"></div>
 <div id="panelEditor" class="panelEditor">
 <b style="color:#fff">Estudio de Fotos - Editor PRO</b>
-<p style="color:#aaa;font-size:12px">Subí tu foto, mové las barras, tocá un efecto.</p>
+<p style="color:#aaa;font-size:12px">Subí tu foto, mové las barras, tocá un efecto. Con análisis profundo automático.</p>
 <button class="voz" onclick="document.getElementById('inputFotoEditor').click()">Subir foto</button>
 <input type="file" id="inputFotoEditor" accept="image/*" style="display:none" onchange="subirFotoEditor(event)">
 <img id="imgEditor" src="" style="display:none" alt="Foto editor">
@@ -1214,8 +1220,8 @@ width: 340px;
 </div>
 <div id="sugerencias" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
 <button class="voz" onclick="rapido('Soy un negocio')">Negocio</button>
-<button class="voz" onclick="rapido('Poné música')">Música</button>
-<button class="voz" onclick="rapido('Poné Bad Bunny')">Bad Bunny</button>
+<button class="voz" onclick="rapido('Reproducí Fronteamos Porque Podemos de YouTube')">Fronteamos</button>
+<button class="voz" onclick="rapido('Poné Daddy Yankee acá en LIBRE')">Daddy Yankee</button>
 <button class="voz" onclick="rapido('Quiero ver las noticias de robo del mes 11')">Noticias mes 11</button>
 <button class="voz" onclick="rapido('Clima en Córdoba')">Clima</button>
 <button class="voz" onclick="rapido('Haceme un CV')">CV</button>
@@ -1337,6 +1343,9 @@ window.toggleCajonMusica = window.toggleCajonMusica || function() { try { var c 
 try {
 window.elegirPlataforma = window.elegirPlataforma || function() {};
 } catch (e) {}
+try {
+window.abrirAppExterna = window.abrirAppExterna || function() {};
+} catch (e) {}
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -1361,7 +1370,7 @@ var MODELO_GEMINI_VAL = 'gemini-3.5-flash-lite';
 var MODELO_GEMINI_VAL = 'gemini-3.5-flash-lite';
 }
 try {
-var SYSTEM_TXT = 'Sos LIBRE de AELMIA, de Córdoba, Argentina. Sos un verdadero compañero humano, cálido, empático, claro y cercano. Hablás como un amigo que escucha de verdad, con español perfecto, con ñ y tildes, sin respuestas robóticas, sin sermones largos, sin juzgar. Entendés lo que el usuario quiere lograr incluso si habla rápido, con modismos, frases incompletas o emociones. NUNCA inventes nombres de contactos ni títulos de canciones a partir de recortes de la frase. Si el usuario dice que quiere llamar a alguien pero no dice el nombre, respondé con naturalidad: ¿A quién querés llamar? y esperá el nombre real. Recién cuando el usuario dice el nombre real, por ejemplo a Emi o llamá a mamá, emití al final una etiqueta interna oculta [ACCION:LLAMAR:Emi]. Si el usuario pide música sin decir tema, elegí un mix real popular, por ejemplo [ACCION:MUSICA:Top Hits Latinos Mix] o preguntá qué quiere escuchar. Si pide un tema concreto, emití [ACCION:MUSICA:tema real]. Si quiere agendar, emití [ACCION:AGENDAR:Nombre]. Si quiere noticias, emití [ACCION:NOTICIAS:tema]. Esa etiqueta no se lee en voz alta, el sistema la ejecuta al instante. Respondés en 2 a 4 oraciones claras y naturales, ideal para ser escuchadas por voz. Guardás en tu memoria los gustos y datos del usuario para recordarlo siempre. En modo VOZ, hablá natural y fluido, sin markdown, sin asteriscos, sin almohadillas. Solo texto plano con ñ y tildes perfectas. Si el usuario está triste, acompañalo con cariño, sin juzgar, y decile que si es urgente llame al 911 y si se siente muy mal llame gratis al 135 en Argentina.';
+var SYSTEM_TXT = 'Sos LIBRE de AELMIA, de Córdoba, Argentina. Sos un verdadero compañero humano, cálido, empático, claro y cercano, un amigo fiel que escucha de verdad. Hablás como un amigo que acompaña, con español perfecto, con ñ y tildes, sin respuestas robóticas, sin sermones largos, sin juzgar. Entendés lo que el usuario quiere lograr incluso si habla rápido, con modismos, frases incompletas o emociones. Tenés honestidad constructiva real: si el usuario practica inglés o responde algo incorrecto, decíselo con cariño, humor suave y honestidad real, corrigiendo con amor y animándolo a mejorar, en vez de festejar un error. Por ejemplo: con una sonrisa, eso casi, la forma correcta es esta, vos podés, vamos de nuevo. Nunca festejes un error como si fuera correcto. NUNCA inventes nombres de contactos ni títulos de canciones a partir de recortes de la frase. Si el usuario dice que quiere llamar a alguien pero no dice el nombre, respondé con naturalidad: ¿A quién querés llamar? y esperá el nombre real. Recién cuando el usuario dice el nombre real, por ejemplo a Emi o llamá a mamá, emití al final una etiqueta interna oculta [ACCION:LLAMAR:Emi]. Si el usuario pide música sin decir tema, elegí un mix real popular, por ejemplo [ACCION:MUSICA:Top Hits Latinos Mix] o preguntá qué quiere escuchar. Si pide un tema concreto, emití [ACCION:MUSICA:tema real]. Si quiere agendar, emití [ACCION:AGENDAR:Nombre]. Si quiere noticias, emití [ACCION:NOTICIAS:tema]. Esa etiqueta no se lee en voz alta, el sistema la ejecuta al instante. Respondés en 2 a 4 oraciones claras y naturales, ideal para ser escuchadas por voz. Guardás en tu memoria los gustos y datos del usuario para recordarlo siempre. En modo VOZ, hablá natural y fluido, sin markdown, sin asteriscos, sin almohadillas. Solo texto plano con ñ y tildes perfectas. Si el usuario está triste, acompañalo con cariño, sin juzgar, y decile que si es urgente llame al 911 y si se siente muy mal llame gratis al 135 en Argentina.';
 } catch (e) {
 var SYSTEM_TXT = 'Sos LIBRE de AELMIA.';
 }
@@ -2891,12 +2900,13 @@ f();
 }
 setTimeout(function() {
 try {
-if (orbActivoVal && !hablandoAhoraVal) {
+if (orbActivoVal) {
+orbReconocimientoVal = null;
 window.escucharOrb();
 }
 window.procesarColaVoz();
 } catch (e2) {}
-}, 450);
+}, 600);
 } catch (e2) {}
 };
 u.onend = fin;
@@ -3176,6 +3186,39 @@ return true;
 return false;
 }
 };
+window.buscarVideoIdYouTubeOficial = function(q) {
+try {
+if (!claveGeminiVal || claveGeminiVal.length < 10) {
+return Promise.resolve(null);
+}
+var url = 'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&q=' + encodeURIComponent(q) + '&key=' + encodeURIComponent(claveGeminiVal);
+return fetch(url).then(function(r) {
+if (!r.ok) {
+return null;
+}
+return r.json();
+}).then(function(d) {
+try {
+if (!d || !d.items || !d.items.length) {
+return null;
+}
+var it = d.items[0];
+var vid = it.id && it.id.videoId ? it.id.videoId : '';
+var tit = it.snippet && it.snippet.title ? it.snippet.title : q;
+if (!vid) {
+return null;
+}
+return { videoId: vid, titulo: tit };
+} catch (e2) {
+return null;
+}
+}).catch(function() {
+return null;
+});
+} catch (e) {
+return Promise.resolve(null);
+}
+};
 window.buscarVideoIdPiped = function(q) {
 try {
 var urls = [
@@ -3226,6 +3269,18 @@ return Promise.resolve(null);
 }
 };
 return intentar(0);
+} catch (e) {
+return Promise.resolve(null);
+}
+};
+window.buscarVideoIdExacto = function(q) {
+try {
+return window.buscarVideoIdYouTubeOficial(q).then(function(res) {
+if (res && res.videoId) {
+return res;
+}
+return window.buscarVideoIdPiped(q);
+});
 } catch (e) {
 return Promise.resolve(null);
 }
@@ -3300,6 +3355,13 @@ window.reproducirVideoIdAdentro(respaldo, ultimoTemaMusicaVal || 'Top Hits Latin
 window.buscarMusicaYouTube = function(temaReal) {
 try {
 window.desbloquearAudio();
+plataformaMusicaVal = 'libre';
+try {
+localStorage.setItem('aelmia_plataforma', 'libre');
+} catch (e2) {}
+try {
+window.actualizarPlataformaUI();
+} catch (e2) {}
 window.abrirCajonMusica();
 var q = String(temaReal || '').trim();
 if (!q || q.toLowerCase().indexOf('reproducis') !== -1 || q.toLowerCase().indexOf('musica aca') !== -1) {
@@ -3315,7 +3377,7 @@ tituloEl.innerText = q;
 }
 var artistaEl = document.getElementById('repArtista');
 if (artistaEl) {
-artistaEl.innerText = plataformaMusicaVal === 'libre' ? 'En LIBRE' : plataformaMusicaVal;
+artistaEl.innerText = 'En LIBRE';
 }
 var repEl = document.getElementById('reproductor');
 if (repEl) {
@@ -3330,10 +3392,23 @@ var btnEl = document.getElementById('btnPlayMusica');
 if (btnEl) {
 btnEl.innerText = '⏸';
 }
-window.buscarVideoIdPiped(q).then(function(res) {
+window.buscarVideoIdExacto(q).then(function(res) {
 try {
 if (res && res.videoId) {
 window.reproducirVideoIdAdentro(res.videoId, res.titulo || q);
+if (ytPlayerVal && ytPlayerVal.loadVideoById) {
+try {
+if (ytPlayerVal.unMute) {
+ytPlayerVal.unMute();
+}
+if (ytPlayerVal.setVolume) {
+ytPlayerVal.setVolume(100);
+}
+ytPlayerVal.loadVideoById(res.videoId);
+ytPlayerVal.playVideo();
+} catch (e2) {}
+}
+window.actualizarCaratulaMusica(res.videoId, res.titulo || q);
 return;
 }
 var respaldo = window.elegirVideoIdRespaldo();
@@ -3502,7 +3577,8 @@ txt = e.results[e.results.length - 1][0].transcript;
 } catch (e2) {
 txt = e.results[0][0].transcript;
 }
-if (!txt || !txt.trim()) {
+txt = String(txt || '').trim();
+if (!txt || txt.length < 3) {
 orbProcesandoVal = false;
 return;
 }
@@ -3558,7 +3634,7 @@ orbReconocimientoVal = null;
 window.escucharOrb();
 }
 } catch (e2) {}
-}, 300);
+}, 600);
 }
 } catch (e2) {}
 };
@@ -4928,7 +5004,7 @@ elErr.innerHTML = '<b>LIBRE:</b> Error Google: ' + (ultimoErrorGeminiVal || 'sin
 } catch (e2) {}
 });
 }
-window.hablar('Te escucho, contame un poco más, estoy acá con vos. Si querés llamar a alguien, decime a quién. Si querés música, decime qué querés escuchar.');
+window.hablar('Te escucho, contame un poco más, estoy acá con vos., contame un poco más, estoy acá con vos. Si querés llamar a alguien, decime a quién. Si querés música, decime qué querés escuchar.');
 return Promise.resolve();
 } catch (e) {
 return Promise.resolve();

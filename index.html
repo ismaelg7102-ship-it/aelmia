@@ -1504,6 +1504,16 @@ var orbTimerVal = null;
 var orbTimerVal = null;
 }
 try {
+var orbEscuchandoVal = false;
+} catch (e) {
+var orbEscuchandoVal = false;
+}
+try {
+var orbVigilanteVal = null;
+} catch (e) {
+var orbVigilanteVal = null;
+}
+try {
 var resumenLargoVal = '';
 try {
 resumenLargoVal = localStorage.getItem('aelmia_resumen') || '';
@@ -2657,8 +2667,13 @@ try {
 orbActivoVal = false;
 orbHablandoVal = false;
 orbProcesandoVal = false;
+orbEscuchandoVal = false;
 if (orbTimerVal) {
 clearTimeout(orbTimerVal);
+}
+if (orbVigilanteVal) {
+clearInterval(orbVigilanteVal);
+orbVigilanteVal = null;
 }
 try {
 if (orbReconocimientoVal) {
@@ -2701,10 +2716,27 @@ window.bajarVolumenMusica();
 setTimeout(function() {
 try {
 if (orbActivoVal) {
+orbReconocimientoVal = null;
+orbEscuchandoVal = false;
 window.escucharOrb();
 }
 } catch (e2) {}
 }, 300);
+} catch (e) {}
+};
+window.iniciarVigilanteOrb = function() {
+try {
+if (orbVigilanteVal) {
+return;
+}
+orbVigilanteVal = setInterval(function() {
+try {
+if (orbActivoVal === true && hablandoAhoraVal === false && orbProcesandoVal === false && orbEscuchandoVal === false) {
+orbReconocimientoVal = null;
+window.escucharOrb();
+}
+} catch (e2) {}
+}, 1500);
 } catch (e) {}
 };
 window.cargarVocesCompletas = function() {
@@ -2869,6 +2901,8 @@ try {
 orbReconocimientoVal.abort();
 } catch (e2) {}
 }
+orbReconocimientoVal = null;
+orbEscuchandoVal = false;
 } catch (e2) {}
 var item = colaVozVal.shift();
 hablandoAhoraVal = true;
@@ -2902,11 +2936,12 @@ setTimeout(function() {
 try {
 if (orbActivoVal) {
 orbReconocimientoVal = null;
+orbEscuchandoVal = false;
 window.escucharOrb();
 }
 window.procesarColaVoz();
 } catch (e2) {}
-}, 600);
+}, 500);
 } catch (e2) {}
 };
 u.onend = fin;
@@ -3140,14 +3175,6 @@ if (titEl) {
 titEl.innerText = titulo;
 }
 }
-try {
-if (ytPlayerVal && ytPlayerVal.getVideoData) {
-var vd = ytPlayerVal.getVideoData();
-if (vd && vd.video_id && !videoId) {
-window.actualizarCaratulaMusica(vd.video_id, vd.title);
-}
-}
-} catch (e2) {}
 } catch (e) {}
 };
 window.elegirVideoIdRespaldo = function() {
@@ -3161,14 +3188,13 @@ return 'kXYiU_JCYtU';
 window.reproducirVideoIdAdentro = function(videoId, titulo) {
 try {
 if (!videoId) {
-videoId = window.elegirVideoIdRespaldo();
+return false;
 }
 window.desbloquearAudio();
 window.abrirCajonMusica();
 var wrap = document.getElementById('ytPlayerWrap');
 if (wrap) {
 wrap.style.display = 'block';
-wrap.innerHTML = '<iframe id="ytIframeAdentro" width="84" height="84" src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:84px;height:84px;border-radius:12px;display:block"></iframe>';
 }
 var repEl = document.getElementById('reproductor');
 if (repEl) {
@@ -3181,24 +3207,39 @@ btnEl.innerText = '⏸';
 }
 ytSonandoVal = true;
 window.actualizarCaratulaMusica(videoId, titulo);
+if (ytListoVal && ytPlayerVal && ytPlayerVal.loadVideoById) {
+try {
+if (ytPlayerVal.unMute) {
+ytPlayerVal.unMute();
+}
+if (ytPlayerVal.setVolume) {
+ytPlayerVal.setVolume(100);
+}
+ytPlayerVal.loadVideoById(videoId);
+ytPlayerVal.playVideo();
+} catch (e2) {}
+} else {
+var w2 = document.getElementById('ytPlayerWrap');
+if (w2) {
+w2.innerHTML = '<iframe id="ytIframeAdentro" width="84" height="84" src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:84px;height:84px;border-radius:12px;display:block;opacity:0.01;position:absolute;pointer-events:none"></iframe>';
+}
+}
 return true;
 } catch (e) {
 return false;
 }
 };
-window.buscarVideoIdYouTubeOficial = function(q) {
+window.buscarVideoIdYouTubeOficial = async function(q) {
 try {
 if (!claveGeminiVal || claveGeminiVal.length < 10) {
-return Promise.resolve(null);
+return null;
 }
 var url = 'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&q=' + encodeURIComponent(q) + '&key=' + encodeURIComponent(claveGeminiVal);
-return fetch(url).then(function(r) {
+var r = await fetch(url);
 if (!r.ok) {
 return null;
 }
-return r.json();
-}).then(function(d) {
-try {
+var d = await r.json();
 if (!d || !d.items || !d.items.length) {
 return null;
 }
@@ -3209,39 +3250,24 @@ if (!vid) {
 return null;
 }
 return { videoId: vid, titulo: tit };
-} catch (e2) {
-return null;
-}
-}).catch(function() {
-return null;
-});
 } catch (e) {
-return Promise.resolve(null);
+return null;
 }
 };
-window.buscarVideoIdPiped = function(q) {
+window.buscarVideoIdEnCadena = async function(q) {
 try {
 var urls = [
 'https://pipedapi.kavin.rocks/search?q=' + encodeURIComponent(q) + '&filter=videos',
-'https://piped.video/api/search?q=' + encodeURIComponent(q) + '&filter=videos',
-'https://invidious.nadeko.net/api/v1/search?q=' + encodeURIComponent(q) + '&type=video'
+'https://pipedapi.adminforge.de/search?q=' + encodeURIComponent(q) + '&filter=videos',
+'https://inv.nadeko.net/api/v1/search?q=' + encodeURIComponent(q) + '&type=video'
 ];
-var intentar = function(idx) {
+for (var i = 0; i < urls.length; i++) {
 try {
-if (idx >= urls.length) {
-return Promise.resolve(null);
-}
-return fetch(urls[idx]).then(function(r) {
-try {
+var r = await fetch(urls[i]);
 if (!r.ok) {
-return intentar(idx + 1);
+continue;
 }
-return r.json();
-} catch (e2) {
-return intentar(idx + 1);
-}
-}).then(function(d) {
-try {
+var d = await r.json();
 var items = null;
 if (d && d.items) {
 items = d.items;
@@ -3249,40 +3275,47 @@ items = d.items;
 items = d;
 }
 if (!items || !items.length) {
-return intentar(idx + 1);
+continue;
 }
 var primero = items[0];
 var vid = primero.videoId || primero.video_id || primero.id || '';
+if (typeof vid === 'object' && vid) {
+vid = vid.videoId || vid.video_id || '';
+}
 var tit = primero.title || q;
 if (!vid) {
-return intentar(idx + 1);
+continue;
 }
 return { videoId: vid, titulo: tit };
 } catch (e2) {
-return intentar(idx + 1);
+continue;
 }
-}).catch(function() {
-return intentar(idx + 1);
-});
-} catch (e2) {
-return Promise.resolve(null);
 }
-};
-return intentar(0);
+return null;
 } catch (e) {
-return Promise.resolve(null);
+return null;
 }
 };
-window.buscarVideoIdExacto = function(q) {
+window.buscarVideoIdPiped = function(q) {
 try {
-return window.buscarVideoIdYouTubeOficial(q).then(function(res) {
-if (res && res.videoId) {
-return res;
-}
-return window.buscarVideoIdPiped(q);
-});
+return window.buscarVideoIdEnCadena(q);
 } catch (e) {
 return Promise.resolve(null);
+}
+};
+window.buscarVideoIdExacto = async function(q) {
+try {
+var oficial = await window.buscarVideoIdYouTubeOficial(q);
+if (oficial && oficial.videoId) {
+return oficial;
+}
+var cadena = await window.buscarVideoIdEnCadena(q);
+if (cadena && cadena.videoId) {
+return cadena;
+}
+return null;
+} catch (e) {
+return null;
 }
 };
 window.onYouTubeIframeAPIReady = function() {
@@ -3327,7 +3360,6 @@ var btn = document.getElementById('btnPlayMusica');
 if (btn) {
 btn.innerText = '⏸';
 }
-window.actualizarCaratulaMusica(null, null);
 }
 if (e.data === YT.PlayerState.PAUSED) {
 ytSonandoVal = false;
@@ -3343,8 +3375,9 @@ window.siguienteMusica();
 },
 onError: function(e) {
 try {
-var respaldo = window.elegirVideoIdRespaldo();
-window.reproducirVideoIdAdentro(respaldo, ultimoTemaMusicaVal || 'Top Hits Latinos Mix');
+if (ultimoTemaMusicaVal) {
+window.buscarMusicaYouTube(ultimoTemaMusicaVal + ' Mix');
+}
 } catch (e2) {}
 }
 }
@@ -3352,7 +3385,7 @@ window.reproducirVideoIdAdentro(respaldo, ultimoTemaMusicaVal || 'Top Hits Latin
 } catch (e2) {}
 } catch (e) {}
 };
-window.buscarMusicaYouTube = function(temaReal) {
+window.buscarMusicaYouTube = async function(temaReal) {
 try {
 window.desbloquearAudio();
 plataformaMusicaVal = 'libre';
@@ -3377,7 +3410,7 @@ tituloEl.innerText = q;
 }
 var artistaEl = document.getElementById('repArtista');
 if (artistaEl) {
-artistaEl.innerText = 'En LIBRE';
+artistaEl.innerText = 'Buscando...';
 }
 var repEl = document.getElementById('reproductor');
 if (repEl) {
@@ -3392,36 +3425,20 @@ var btnEl = document.getElementById('btnPlayMusica');
 if (btnEl) {
 btnEl.innerText = '⏸';
 }
-window.buscarVideoIdExacto(q).then(function(res) {
-try {
+var res = await window.buscarVideoIdExacto(q);
 if (res && res.videoId) {
 window.reproducirVideoIdAdentro(res.videoId, res.titulo || q);
-if (ytPlayerVal && ytPlayerVal.loadVideoById) {
-try {
-if (ytPlayerVal.unMute) {
-ytPlayerVal.unMute();
-}
-if (ytPlayerVal.setVolume) {
-ytPlayerVal.setVolume(100);
-}
-ytPlayerVal.loadVideoById(res.videoId);
-ytPlayerVal.playVideo();
-} catch (e2) {}
-}
 window.actualizarCaratulaMusica(res.videoId, res.titulo || q);
-return;
+if (artistaEl) {
+artistaEl.innerText = 'En LIBRE';
 }
-var respaldo = window.elegirVideoIdRespaldo();
-window.reproducirVideoIdAdentro(respaldo, q);
-} catch (e2) {
-var respaldo2 = window.elegirVideoIdRespaldo();
-window.reproducirVideoIdAdentro(respaldo2, q);
+return q;
 }
-});
+if (artistaEl) {
+artistaEl.innerText = 'No encontré ese tema, probá con artista + tema';
+}
 return q;
 } catch (e) {
-var respaldo3 = window.elegirVideoIdRespaldo();
-window.reproducirVideoIdAdentro(respaldo3, 'Top Hits Latinos Mix');
 return String(temaReal || 'Top Hits Latinos Mix');
 }
 };
@@ -3436,12 +3453,7 @@ window.tocarMusicaAhora = function() {
 try {
 window.desbloquearAudio();
 window.abrirCajonMusica();
-var iframe = document.getElementById('ytIframeAdentro');
-if (iframe && iframe.src) {
-var src = iframe.src;
-iframe.src = src;
-ytSonandoVal = true;
-} else if (ultimoVideoIdVal) {
+if (ultimoVideoIdVal) {
 window.reproducirVideoIdAdentro(ultimoVideoIdVal, ultimoTemaMusicaVal);
 }
 } catch (e) {}
@@ -3450,12 +3462,6 @@ window.togglePlayMusica = function() {
 try {
 window.desbloquearAudio();
 if (ytSonandoVal) {
-try {
-var iframeP = document.getElementById('ytIframeAdentro');
-if (iframeP) {
-iframeP.src = iframeP.src.replace('autoplay=1', 'autoplay=0');
-}
-} catch (e2) {}
 if (ytPlayerVal && ytPlayerVal.pauseVideo) {
 try {
 ytPlayerVal.pauseVideo();
@@ -3467,13 +3473,9 @@ if (btn) {
 btn.innerText = '⏯';
 }
 } else {
-try {
-var iframe2 = document.getElementById('ytIframeAdentro');
-if (iframe2 && ultimoVideoIdVal) {
-iframe2.src = 'https://www.youtube.com/embed/' + ultimoVideoIdVal + '?autoplay=1&playsinline=1&rel=0';
-}
-} catch (e2) {}
-if (ytPlayerVal && ytPlayerVal.playVideo) {
+if (ultimoVideoIdVal) {
+window.reproducirVideoIdAdentro(ultimoVideoIdVal, ultimoTemaMusicaVal);
+} else if (ytPlayerVal && ytPlayerVal.playVideo) {
 try {
 if (ytPlayerVal.unMute) {
 ytPlayerVal.unMute();
@@ -3496,8 +3498,6 @@ if (ultimoTemaMusicaVal) {
 window.buscarMusicaYouTube(ultimoTemaMusicaVal + ' Mix');
 return;
 }
-var respaldo = window.elegirVideoIdRespaldo();
-window.reproducirVideoIdAdentro(respaldo, 'Top Hits Latinos Mix');
 } catch (e) {}
 };
 window.buscarOtroTema = function() {
@@ -3515,11 +3515,6 @@ ytPlayerVal.stopVideo();
 } catch (e2) {}
 }
 ytSonandoVal = false;
-var wrap = document.getElementById('ytPlayerWrap');
-if (wrap) {
-wrap.innerHTML = '<div id="ytPlayer"></div>';
-wrap.style.display = 'none';
-}
 var rep = document.getElementById('reproductor');
 if (rep) {
 rep.classList.remove('mostrarMini');
@@ -3547,6 +3542,7 @@ if (!orbActivoVal || hablandoAhoraVal) {
 return;
 }
 if (orbReconocimientoVal) {
+orbEscuchandoVal = true;
 window.setOrb(orbHablandoVal ? 'hablando' : 'escuchando');
 return;
 }
@@ -3559,29 +3555,47 @@ window.setOrb('escuchando');
 try {
 orbReconocimientoVal = new Rec();
 } catch (e2) {
+orbEscuchandoVal = false;
 return;
 }
 orbReconocimientoVal.lang = 'es-ES';
 orbReconocimientoVal.interimResults = false;
 orbReconocimientoVal.continuous = true;
+orbEscuchandoVal = true;
 orbReconocimientoVal.onresult = function(e) {
 try {
 if (!orbActivoVal || hablandoAhoraVal || orbProcesandoVal) {
 return;
 }
-orbProcesandoVal = true;
-window.bajarVolumenMusica();
 var txt = '';
+var esFinal = false;
 try {
-txt = e.results[e.results.length - 1][0].transcript;
+for (var i = e.resultIndex; i < e.results.length; i++) {
+if (e.results[i].isFinal) {
+txt += e.results[i][0].transcript;
+esFinal = true;
+}
+}
 } catch (e2) {
-txt = e.results[0][0].transcript;
+return;
+}
+if (!esFinal) {
+return;
 }
 txt = String(txt || '').trim();
 if (!txt || txt.length < 3) {
-orbProcesandoVal = false;
 return;
 }
+orbProcesandoVal = true;
+orbEscuchandoVal = false;
+try {
+if (orbReconocimientoVal) {
+try {
+orbReconocimientoVal.stop();
+} catch (e2) {}
+}
+} catch (e2) {}
+window.bajarVolumenMusica();
 window.setOrb('pensando');
 var tr = document.getElementById('orbSoloTranscripcion');
 if (tr) {
@@ -3600,18 +3614,26 @@ try {
 orbProcesandoVal = false;
 window.setOrb('escuchando');
 window.subirVolumenMusica();
+if (orbActivoVal) {
+orbReconocimientoVal = null;
+orbEscuchandoVal = false;
+window.escucharOrb();
+}
 } catch (e2) {}
 }).catch(function() {
 try {
 orbProcesandoVal = false;
+orbEscuchandoVal = false;
 } catch (e2) {}
 });
 } catch (e2) {
 orbProcesandoVal = false;
+orbEscuchandoVal = false;
 }
 };
 orbReconocimientoVal.onerror = function() {
 try {
+orbEscuchandoVal = false;
 if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
 orbTimerVal = setTimeout(function() {
 try {
@@ -3626,6 +3648,7 @@ window.escucharOrb();
 };
 orbReconocimientoVal.onend = function() {
 try {
+orbEscuchandoVal = false;
 if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
 orbTimerVal = setTimeout(function() {
 try {
@@ -3641,6 +3664,7 @@ window.escucharOrb();
 try {
 orbReconocimientoVal.start();
 } catch (e2) {
+orbEscuchandoVal = false;
 orbTimerVal = setTimeout(function() {
 try {
 if (orbActivoVal && !hablandoAhoraVal) {
@@ -3650,7 +3674,9 @@ window.escucharOrb();
 } catch (e3) {}
 }, 600);
 }
-} catch (e) {}
+} catch (e) {
+orbEscuchandoVal = false;
+}
 };
 window.construirContents = function(pregunta) {
 try {
@@ -3982,6 +4008,7 @@ return Promise.resolve();
 } catch (e) {
 try {
 orbProcesandoVal = false;
+orbEscuchandoVal = false;
 window.setOrb('escuchando');
 } catch (e2) {}
 return Promise.resolve();
@@ -4002,6 +4029,8 @@ return;
 orbActivoVal = true;
 orbProcesandoVal = false;
 orbReconocimientoVal = null;
+orbEscuchandoVal = false;
+window.iniciarVigilanteOrb();
 var mp = document.getElementById('modoPsico');
 if (mp) {
 mp.classList.add('activo');
@@ -5004,7 +5033,7 @@ elErr.innerHTML = '<b>LIBRE:</b> Error Google: ' + (ultimoErrorGeminiVal || 'sin
 } catch (e2) {}
 });
 }
-window.hablar('Te escucho, contame un poco más, estoy acá con vos., contame un poco más, estoy acá con vos. Si querés llamar a alguien, decime a quién. Si querés música, decime qué querés escuchar.');
+window.hablar('Te escucho, contame un poco más, estoy acá con vos. Si querés llamar a alguien, decime a quién. Si querés música, decime qué querés escuchar.');
 return Promise.resolve();
 } catch (e) {
 return Promise.resolve();
@@ -5016,6 +5045,7 @@ window.mostrarPanelAdmin();
 }
 } catch (e) {}
 try {
+window.actualizarEstado```html
 window.actualizarEstadoMemoria();
 } catch (e) {}
 try {

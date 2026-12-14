@@ -1,0 +1,4935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>AELMIA - La Casa de LIBRE</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AELMIA">
+<meta name="description" content="AELMIA - La Casa de LIBRE. Tu socio, amigo y asistente personal.">
+<link rel="apple-touch-icon" href="https://i.ibb.co/Q3hrnYhk/8cdee859-ac7d-4d9a-9e7f-d63409609ee4.jpg">
+<link rel="icon" href="https://i.ibb.co/Q3hrnYhk/8cdee859-ac7d-4d9a-9e7f-d63409609ee4.jpg">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+html {
+height: 100%;
+height: 100dvh;
+}
+body {
+background: #000;
+color: #fff;
+font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+min-height: 100vh;
+min-height: 100dvh;
+padding-top: env(safe-area-inset-top);
+padding-bottom: env(safe-area-inset-bottom);
+padding-left: env(safe-area-inset-left);
+padding-right: env(safe-area-inset-right);
+overflow-x: hidden;
+-webkit-text-size-adjust: 100%;
+}
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+background: rgba(0,0,0,0.92);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+z-index: 10;
+border-bottom: 1px solid #222;
+}
+nav b {
+letter-spacing: 6px;
+color: #7aa2ff;
+font-size: 20px;
+}
+.navDerecha {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.avatarNav {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+object-fit: cover;
+border: 2px solid #7aa2ff;
+background: #1e1e2e;
+display: none;
+align-items: center;
+justify-content: center;
+font-size: 14px;
+font-weight: 800;
+color: #fff;
+flex-shrink: 0;
+}
+.avatarNav.mostrar {
+display: flex;
+}
+.btnConectarNav {
+background: rgba(255,255,255,0.10);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.22);
+color: #fff;
+padding: 8px 12px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+min-height: 36px;
+display: none;
+}
+.btnConectarNav.mostrar {
+display: block;
+}
+.hero {
+padding: calc(70px + env(safe-area-inset-top)) 16px 12px;
+text-align: center;
+}
+.hero img {
+width: 88vw;
+max-width: 420px;
+display: block;
+margin: 0 auto;
+}
+.hero.compacto {
+padding: calc(60px + env(safe-area-inset-top)) 16px 4px;
+}
+.hero.compacto img {
+width: 110px;
+}
+.hero.compacto .badge,
+.hero.compacto .sub,
+.hero.compacto .btns {
+display: none;
+}
+.badge {
+background: #1e1e2e;
+border: 1px solid #333;
+padding: 7px 14px;
+border-radius: 20px;
+font-size: 12px;
+display: inline-block;
+margin: 8px 0;
+color: #c0c8ff;
+}
+.menu {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+justify-content: center;
+margin: 12px 0;
+}
+.menu button {
+background: #1e1e2e;
+color: #fff;
+border: 1px solid #333;
+padding: 12px 16px;
+border-radius: 22px;
+font-size: 13px;
+cursor: pointer;
+min-height: 44px;
+}
+.menu button.activo {
+background: #3e6ae1;
+}
+.btn1 {
+background: #3e6ae1;
+color: #fff;
+border: none;
+padding: 14px 22px;
+border-radius: 28px;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+min-height: 48px;
+}
+.btnGoogle {
+background: #fff;
+color: #111;
+border: none;
+padding: 13px 18px;
+border-radius: 28px;
+font-weight: 700;
+cursor: pointer;
+min-height: 48px;
+}
+.panel {
+display: none;
+padding: 12px 14px calc(80px + env(safe-area-inset-bottom));
+max-width: 760px;
+margin: 0 auto;
+}
+.panel.activo {
+display: block;
+}
+section h2 {
+text-align: center;
+margin: 10px 0;
+}
+section p {
+color: #aaa;
+text-align: center;
+font-size: 14px;
+line-height: 1.5;
+}
+.planes {
+display: flex;
+gap: 12px;
+justify-content: center;
+flex-wrap: wrap;
+margin-top: 14px;
+}
+.plan {
+background: #fff;
+color: #111;
+border-radius: 20px;
+padding: 20px;
+width: 230px;
+}
+.plan.destacado {
+background: #171a20;
+color: #fff;
+border: 3px solid #3e6ae1;
+}
+.plan ul {
+list-style: none;
+margin: 10px 0;
+}
+.plan li {
+margin: 7px 0;
+font-size: 13px;
+}
+.precio {
+font-size: 24px;
+font-weight: 700;
+}
+#chat {
+background: #14141f;
+border: 1px solid #2a2a3a;
+border-radius: 20px;
+padding: 14px;
+height: 420px;
+max-height: 55dvh;
+overflow-y: auto;
+white-space: pre-wrap;
+margin: 10px 0;
+}
+#chat b {
+color: #7aa2ff;
+}
+#chat img {
+width: 110px;
+height: 110px;
+object-fit: cover;
+border-radius: 12px;
+margin-top: 6px;
+}
+#chat img.fotoGrande {
+width: 100%;
+max-width: 320px;
+height: auto;
+}
+.msgUser {
+background: #3e6ae1;
+padding: 10px 12px;
+border-radius: 16px 16px 4px 16px;
+margin: 8px 0 8px 30px;
+}
+.msgLibre {
+background: #1e1e2e;
+padding: 10px 12px;
+border-radius: 16px 16px 16px 4px;
+margin: 8px 30px 8px 0;
+}
+.barra {
+display: flex;
+gap: 8px;
+margin: 10px 0;
+align-items: center;
+}
+input {
+flex: 1;
+padding: 13px 14px;
+border: 1px solid #333;
+border-radius: 24px;
+background: #1e1e2e;
+color: #fff;
+font-size: 16px;
+min-width: 0;
+}
+select {
+padding: 12px;
+border: 1px solid #333;
+border-radius: 16px;
+background: #1e1e2e;
+color: #fff;
+width: 100%;
+font-size: 16px;
+}
+button.voz {
+background: #1e1e2e;
+color: #fff;
+border: 1px solid #333;
+padding: 10px 12px;
+border-radius: 16px;
+font-size: 12px;
+cursor: pointer;
+min-height: 44px;
+}
+button.cuenta {
+background: #fff;
+color: #111;
+border: none;
+padding: 10px 14px;
+border-radius: 16px;
+font-size: 12px;
+cursor: pointer;
+min-height: 44px;
+}
+button.clip {
+background: #1e1e2e;
+color: #fff;
+border: 1px solid #333;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+font-size: 16px;
+cursor: pointer;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.btnMic {
+background: #3e6ae1;
+color: #fff;
+border: none;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+cursor: pointer;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.btnMic.grabando {
+background: #ff3b30;
+animation: latir .8s infinite;
+}
+@keyframes latir {
+0%, 100% {
+transform: scale(1);
+}
+50% {
+transform: scale(1.1);
+}
+}
+.btnMic svg {
+width: 22px;
+height: 22px;
+fill: #fff;
+}
+button.hablar {
+background: #3e6ae1;
+color: #fff;
+border: none;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+button.hablar svg {
+width: 20px;
+height: 20px;
+fill: #fff;
+}
+.loginBox {
+background: #fff;
+color: #111;
+border-radius: 20px;
+padding: 20px;
+margin: 10px 0;
+}
+.loginBox input {
+width: 100%;
+margin: 6px 0 10px;
+background: #fff;
+color: #000;
+border: 1px solid #ddd;
+}
+.panelEditor,
+.panelNoticias {
+background: #14141f;
+border: 1px solid #2a2a3a;
+border-radius: 20px;
+padding: 14px;
+margin: 10px 0;
+display: none;
+}
+.panelEditor img {
+width: 100%;
+max-width: 420px;
+border-radius: 12px;
+display: block;
+margin: 8px auto;
+}
+.adminBox {
+background: #fff3cd;
+color: #000;
+border-radius: 14px;
+padding: 12px;
+margin: 10px 0;
+display: none;
+}
+.barraPuntos {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: rgba(20,20,31,0.96);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border-top: 1px solid #2a2a3a;
+display: flex;
+justify-content: space-around;
+padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+z-index: 20;
+}
+.barraPuntos button {
+background: none;
+border: none;
+color: #aaa;
+font-size: 11px;
+cursor: pointer;
+min-height: 44px;
+padding: 6px 8px;
+}
+.barraPuntos button.activo {
+color: #7aa2ff;
+}
+#modalFoto {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,.92);
+display: none;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+flex-direction: column;
+padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+}
+#modalFoto img {
+width: 92%;
+max-width: 520px;
+max-height: 80vh;
+max-height: 80dvh;
+object-fit: contain;
+}
+footer {
+text-align: center;
+color: #666;
+font-size: 11px;
+padding: 10px;
+}
+.orbWrap {
+text-align: center;
+margin: 10px 0;
+}
+.orb {
+width: 96px;
+height: 96px;
+margin: 0 auto;
+position: relative;
+cursor: pointer;
+}
+.orb .blob {
+position: absolute;
+inset: 0;
+border-radius: 50%;
+background: radial-gradient(circle at 30% 30%, #a78bfa, #3e6ae1 55%, #00e5ff);
+animation: orbRespira 3s ease-in-out infinite;
+box-shadow: 0 0 40px #3e6ae1aa;
+}
+.orb .blob2 {
+position: absolute;
+inset: 18px;
+border-radius: 50%;
+background: radial-gradient(circle at 70% 30%, #fff, #7aa2ff);
+opacity: .55;
+}
+.orb .anillo {
+position: absolute;
+inset: -10px;
+border: 2px solid #7aa2ff;
+border-radius: 50%;
+opacity: 0;
+}
+@keyframes orbRespira {
+0%, 100% {
+transform: scale(1);
+}
+50% {
+transform: scale(1.07);
+}
+}
+.orb.escuchando .anillo {
+animation: onda 1.2s ease-out infinite;
+}
+.orb.escuchando .anillo2 {
+animation: onda 1.2s .6s ease-out infinite;
+}
+@keyframes onda {
+0% {
+transform: scale(.9);
+opacity: .9;
+}
+100% {
+transform: scale(1.5);
+opacity: 0;
+}
+}
+.orb.pensando .blob {
+animation: orbGira 1s linear infinite;
+}
+@keyframes orbGira {
+100% {
+transform: rotate(360deg);
+}
+}
+.orb.hablando .blob {
+animation: orbLate .5s ease-in-out infinite;
+}
+@keyframes orbLate {
+50% {
+transform: scale(1.15);
+}
+}
+.orbTexto {
+font-size: 13px;
+color: #c0c8ff;
+margin-top: 8px;
+}
+.btnOrb {
+width: 56px;
+height: 56px;
+border-radius: 50%;
+border: 3px solid #7aa2ff;
+background: radial-gradient(circle at 30% 30%, #a78bfa, #3e6ae1);
+cursor: pointer;
+flex-shrink: 0;
+position: relative;
+}
+.btnOrb::after {
+content: "";
+position: absolute;
+inset: 14px;
+border-radius: 50%;
+background: #fff;
+opacity: .8;
+}
+.modoPsico {
+background: #1a0f2e;
+border: 1px solid #a78bfa;
+border-radius: 16px;
+padding: 10px;
+margin: 10px 0;
+text-align: center;
+display: none;
+}
+.modoPsico.activo {
+display: block;
+}
+#orbSolo {
+position: fixed;
+inset: 0;
+background: #000;
+z-index: 200;
+display: none;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+overflow-y: auto;
+min-height: 100dvh;
+}
+#orbSolo.mostrar {
+display: flex;
+}
+#orbSolo .orb {
+width: 180px;
+height: 180px;
+flex-shrink: 0;
+}
+#orbSolo h1 {
+letter-spacing: 10px;
+font-size: 28px;
+margin: 18px 0 6px;
+}
+#orbSolo .transcripcion {
+margin-top: 18px;
+max-width: 420px;
+font-size: 15px;
+line-height: 1.6;
+min-height: 60px;
+max-height: 220px;
+overflow-y: auto;
+}
+#cajonMusica {
+position: fixed;
+top: 50%;
+right: 0;
+transform: translateX(calc(100% - 44px));
+transform: translateX(calc(100% - 44px - env(safe-area-inset-right)));
+z-index: 300;
+display: flex;
+align-items: center;
+transition: transform 0.35s ease;
+}
+#cajonMusica.abierto {
+transform: translateX(0);
+}
+#pestanaMusica {
+background: rgba(255,255,255,0.14);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.25);
+border-right: none;
+border-radius: 16px 0 0 16px;
+padding: 14px 8px;
+font-size: 18px;
+cursor: pointer;
+color: #fff;
+writing-mode: vertical-rl;
+display: flex;
+align-items: center;
+gap: 6px;
+min-height: 110px;
+}
+#contenidoCajon {
+background: rgba(18,18,28,0.96);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 1px solid rgba(255,255,255,0.18);
+border-radius: 20px 0 0 20px;
+width: 300px;
+max-width: 86vw;
+padding: 14px;
+box-shadow: -12px 0 32px rgba(0,0,0,0.5);
+}
+#reproductor {
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 1px solid rgba(255,255,255,0.18);
+border-radius: 20px;
+padding: 10px 12px;
+display: none;
+width: 100%;
+position: relative;
+overflow: hidden;
+align-items: center;
+gap: 10px;
+box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+#reproductor.mostrarMini {
+display: flex;
+}
+#repImg {
+width: 52px;
+height: 52px;
+border-radius: 12px;
+object-fit: cover;
+flex-shrink: 0;
+box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+background: #222;
+}
+#ytPlayerWrap {
+width: 84px;
+height: 84px;
+border-radius: 12px;
+overflow: hidden;
+flex-shrink: 0;
+background: #000;
+position: relative;
+display: none;
+margin-top: 10px;
+}
+#ytPlayer {
+width: 84px;
+height: 84px;
+display: block;
+border: 0;
+}
+#repInfoMini {
+flex: 1;
+min-width: 0;
+text-align: left;
+overflow: hidden;
+}
+.marqueeWrap {
+overflow: hidden;
+white-space: nowrap;
+width: 100%;
+}
+.marqueeInner {
+display: inline-block;
+white-space: nowrap;
+animation: marqueeSuave 12s linear infinite;
+font-size: 14px;
+font-weight: 700;
+}
+@keyframes marqueeSuave {
+0% {
+transform: translateX(0);
+}
+50% {
+transform: translateX(-38%);
+}
+100% {
+transform: translateX(0);
+}
+}
+#repArtista {
+font-size: 11px;
+color: #d0d0d0;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+display: block;
+margin-top: 2px;
+}
+.btnMiniMusica {
+background: rgba(255,255,255,0.12);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+color: #fff;
+border: 1px solid rgba(255,255,255,0.22);
+width: 38px;
+height: 38px;
+border-radius: 50%;
+font-size: 15px;
+cursor: pointer;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.btnMiniMusica.principal {
+background: #fff;
+color: #000;
+border: none;
+width: 44px;
+height: 44px;
+font-size: 16px;
+box-shadow: 0 4px 14px rgba(255,255,255,0.35);
+}
+.plataformaBtn {
+background: rgba(255,255,255,0.08);
+border: 1px solid rgba(255,255,255,0.18);
+color: #fff;
+padding: 8px 10px;
+border-radius: 999px;
+font-size: 11px;
+cursor: pointer;
+}
+.plataformaBtn.activo {
+background: #00e5ff;
+color: #000;
+border-color: #00e5ff;
+font-weight: 800;
+}
+.memoriaBar {
+display: flex;
+gap: 8px;
+justify-content: center;
+flex-wrap: wrap;
+margin: 8px 0;
+}
+.tarjetaBienvenida {
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 1px solid rgba(255,255,255,0.18);
+border-radius: 20px;
+padding: 20px;
+margin: 12px 0;
+text-align: center;
+color: #fff;
+box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+}
+.tarjetaBienvenida.ocultaConectado {
+display: none !important;
+}
+.tarjetaBienvenida h3 {
+font-size: 20px;
+margin-bottom: 6px;
+color: #fff;
+}
+.tarjetaBienvenida p {
+color: #c8c8d8;
+font-size: 13px;
+line-height: 1.5;
+}
+.privacidadBox {
+background: rgba(255,255,255,0.10);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.18);
+border-radius: 14px;
+padding: 10px;
+margin: 12px 0;
+text-align: left;
+display: flex;
+gap: 8px;
+align-items: flex-start;
+}
+.privacidadBox input {
+flex: none;
+width: 20px;
+height: 20px;
+margin-top: 2px;
+accent-color: #3e6ae1;
+}
+.privacidadBox label {
+font-size: 12px;
+line-height: 1.4;
+color: #e8e8f0;
+}
+.panelContactos {
+background: #14141f;
+border: 1px solid #2a2a3a;
+border-radius: 18px;
+padding: 10px;
+margin: 10px 0;
+text-align: center;
+}
+.btnContactosToggle {
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.18);
+color: #fff;
+padding: 12px 16px;
+border-radius: 999px;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+min-height: 48px;
+}
+.contactosOcultos {
+display: none;
+margin-top: 10px;
+text-align: left;
+}
+.contactosOcultos.abierto {
+display: block;
+}
+.buscadorContactos {
+width: 100%;
+padding: 11px 14px;
+border-radius: 999px;
+border: 1px solid #333;
+background: #1e1e2e;
+color: #fff;
+font-size: 14px;
+margin-bottom: 8px;
+}
+.contactoItem {
+background: #1e1e2e;
+border: 1px solid #333;
+border-radius: 12px;
+padding: 8px 10px;
+margin: 6px 0;
+text-align: left;
+font-size: 13px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+}
+.contactoItem b {
+flex: 1;
+min-width: 0;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+@media (max-width: 360px) {
+.hero img {
+width: 92vw;
+}
+#contenidoCajon {
+width: 270px;
+}
+#orbSolo .orb {
+width: 150px;
+height: 150px;
+}
+}
+@media (min-width: 768px) {
+#contenidoCajon {
+width: 340px;
+}
+}
+</style>
+</head>
+<body>
+<div id="modalFoto" onclick="this.style.display='none'">
+<img id="modalImg" src="" alt="Foto grande">
+<p style="color:#fff;margin-top:10px">Tocá afuera para cerrar</p>
+</div>
+<div id="cajonMusica">
+<button id="pestanaMusica" onclick="toggleCajonMusica()">🎵 ◂</button>
+<div id="contenidoCajon">
+<b style="font-size:14px">🎵 Música</b>
+<p id="plataformaActual" style="font-size:11px;color:#aaa;margin:4px 0 8px">Tu música, acá</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<button class="plataformaBtn activo" id="btnPlatLibre" onclick="elegirPlataforma('libre')">En LIBRE</button>
+<button class="plataformaBtn" id="btnPlatSpotify" onclick="elegirPlataforma('spotify')">Spotify</button>
+<button class="plataformaBtn" id="btnPlatYTMusic" onclick="elegirPlataforma('ytmusic')">YouTube Music</button>
+<button class="plataformaBtn" id="btnPlatApple" onclick="elegirPlataforma('apple')">Apple Music</button>
+</div>
+<div id="reproductor">
+<img id="repImg" src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Carátula">
+<div id="repInfoMini">
+<div class="marqueeWrap"><span class="marqueeInner" id="repTitulo">Tema</span></div>
+<span id="repArtista">Artista</span>
+<span id="repFuente" style="display:none">Sonando en LIBRE</span>
+</div>
+<div style="display:flex;gap:6px;align-items:center">
+<button class="btnMiniMusica principal" id="btnPlayMusica" onclick="togglePlayMusica()">⏯</button>
+<button class="btnMiniMusica" onclick="siguienteMusica()">⏭</button>
+<button class="btnMiniMusica" onclick="pararMusica()">✕</button>
+</div>
+</div>
+<div id="ytPlayerWrap">
+<div id="ytPlayer"></div>
+</div>
+<button class="voz" style="margin-top:10px" onclick="toggleCajonMusica()">Cerrar ▸</button>
+</div>
+</div>
+<div id="orbSolo">
+<div class="orb" id="orbSoloEl" onclick="desbloquearAudio();callarOrb()">
+<div class="blob"></div>
+<div class="blob2"></div>
+<div class="anillo"></div>
+<div class="anillo anillo2"></div>
+</div>
+<h1>LIBRE</h1>
+<p id="orbSoloTexto" style="color:#c0c8ff">Te escucho...</p>
+<div class="transcripcion" id="orbSoloTranscripcion">Tocá el círculo para empezar a hablar.</div>
+<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center">
+<button class="voz" style="background:#ff3b30;color:#fff;font-weight:800" onclick="desbloquearAudio();callarOrb()">Callar</button>
+<button class="voz" onclick="toggleCajonMusica()">🎵 Música</button>
+<button class="voz" onclick="detenerOrbSolo()">Salir</button>
+</div>
+<p style="color:#666;font-size:12px;margin-top:12px">Tocá el círculo para callarla. Mic siempre activo.</p>
+</div>
+<nav>
+<b>AELMIA</b>
+<div class="navDerecha">
+<span id="nombreNav">Invitado</span>
+<div id="avatarNav" class="avatarNav">I</div>
+<button id="btnConectarNav" class="btnConectarNav" onclick="vincularGoogleContactos()">Conectar Google</button>
+</div>
+</nav>
+<div class="hero" id="hero">
+<img src="https://i.ibb.co/Q3hrnYhk/8cdee859-ac7d-4d9a-9e7f-d63409609ee4.jpg" alt="AELMIA">
+<span class="badge">AELMIA - PARA TODO EL MUNDO - 100% NUESTRA</span>
+<p class="sub">La casa de LIBRE. Editor PRO + Noticias de último momento.</p>
+<div class="btns" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+<button class="btn1" onclick="irASeccion('hablar')">Hablar con LIBRE</button>
+<button class="btnGoogle" onclick="abrirLogin()">Entrar con Google</button>
+</div>
+<div class="menu">
+<button data-sec="hablar" onclick="irASeccion('hablar')">Hablar</button>
+<button data-sec="foto" onclick="irASeccion('foto')">Foto</button>
+<button data-sec="noticias" onclick="irASeccion('noticias')">Noticias</button>
+<button data-sec="planes" onclick="irASeccion('planes')">Planes</button>
+<button data-sec="inicio" class="activo" onclick="irASeccion('inicio')">Inicio</button>
+</div>
+</div>
+<div id="sec-inicio" class="panel activo">
+<section>
+<h2>AELMIA es para todo el mundo</h2>
+<p>Editor de fotos, noticias, clima, negocios, escuelas y CV. Todo con LIBRE.</p>
+<div class="orbWrap">
+<div class="orb" onclick="desbloquearAudio();abrirOrbSolo()">
+<div class="blob"></div>
+<div class="blob2"></div>
+<div class="anillo"></div>
+<div class="anillo anillo2"></div>
+</div>
+<p class="orbTexto">Tocá el círculo para hablar solo con LIBRE</p>
+</div>
+</section>
+</div>
+<div id="sec-planes" class="panel">
+<section>
+<h2>Planes</h2>
+<p>Tocá el plan y ya te hablo yo.</p>
+<div class="planes">
+<div class="plan">
+<b>GRATIS</b>
+<div class="precio">Gratis</div>
+<ul>
+<li>Hablar con LIBRE</li>
+<li>Noticias y clima</li>
+<li>Editor de fotos</li>
+<li>CV + PDF</li>
+</ul>
+<button class="cuenta" style="width:100%" onclick="elegirPlan('gratis')">Quiero GRATIS</button>
+</div>
+<div class="plan destacado">
+<b>PRO</b>
+<div class="precio">PRO</div>
+<ul>
+<li>Todo lo de GRATIS</li>
+<li>Editor PRO</li>
+<li>Más imágenes</li>
+<li>Más memoria</li>
+</ul>
+<button class="btn1" style="width:100%" onclick="elegirPlan('pro')">Quiero PRO</button>
+</div>
+<div class="plan">
+<b>NEGOCIOS</b>
+<div class="precio">Negocios</div>
+<ul>
+<li>Todo lo de PRO</li>
+<li>Tu propio LIBRE</li>
+<li>WhatsApp + Instagram</li>
+</ul>
+<button class="cuenta" style="width:100%" onclick="elegirPlan('negocios')">Quiero NEGOCIOS</button>
+</div>
+<div class="plan">
+<b>ESCUELAS</b>
+<div class="precio">Escuelas</div>
+<ul>
+<li>Todo lo de PRO</li>
+<li>Ayuda con tareas</li>
+</ul>
+<button class="cuenta" style="width:100%" onclick="elegirPlan('escuelas')">Quiero ESCUELAS</button>
+</div>
+</div>
+</section>
+</div>
+<div id="sec-hablar" class="panel">
+<h2 style="text-align:center">¿En qué puedo ayudarte hoy?</h2>
+<div id="tarjetaBienvenida" class="tarjetaBienvenida">
+<h3>👋 Bienvenido a AELMIA</h3>
+<p>La casa de LIBRE. Vinculá tu cuenta de Google para guardar tu historia y llamar a tus contactos por voz.</p>
+<div class="privacidadBox">
+<input type="checkbox" id="checkPrivacidad">
+<label for="checkPrivacidad">Confirmo que autorizo a LIBRE a leer mis contactos de Google de forma 100% privada solo en mi teléfono para poder llamarlos por voz.</label>
+</div>
+<p id="bienvenidaEstado" style="font-size:12px;color:#7aa2ff;font-weight:700"></p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+<button class="btn1" onclick="vincularGoogleContactos()">Vincular con Google</button>
+<button class="voz" style="color:#fff;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22)" onclick="continuarSinVincular()">Continuar sin vincular</button>
+</div>
+<p style="font-size:11px;color:#a0a0b0;margin-top:8px">Tus contactos quedan solo en tu teléfono, en localStorage. Nadie más los ve. Podés borrarlos cuando quieras.</p>
+</div>
+<div id="panelContactos" class="panelContactos">
+<button class="btnContactosToggle" onclick="toggleContactos('')"><span id="contactosBtn">📞 Mis contactos (0 vinculados) ▾</span><span>▾</span></button>
+<div id="contactosOcultos" class="contactosOcultos">
+<input class="buscadorContactos" id="buscadorContactos" placeholder="🔍 Buscar contacto..." oninput="filtrarContactos(this.value, '')">
+<p id="contactosCount" style="color:#aaa;font-size:12px">0 contactos vinculados</p>
+<div id="contactosLista"></div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+<button class="voz" onclick="vincularGoogleContactos()">Vincular Google</button>
+<button class="voz" onclick="agendarContactoPorVoz()">Agendar por voz</button>
+<button class="voz" onclick="borrarContactos()">Borrar contactos</button>
+</div>
+<p style="color:#888;font-size:11px;margin-top:6px">Decí: “LIBRE, llamá a mamá” y LIBRE marca. Si decís “cancelar” o “salir”, se destraba solo.</p>
+</div>
+</div>
+<div class="memoriaBar">
+<button class="voz" onclick="limpiarMemoriaTotal()">🧹 Limpiar memoria</button>
+<span id="memoriaEstado" style="font-size:12px;color:#aaa;align-self:center">Memoria: activa</span>
+</div>
+<div class="orbWrap" id="orbWrapHablar">
+<div class="orb" id="orbGrande" onclick="desbloquearAudio();abrirOrbSolo()">
+<div class="blob"></div>
+<div class="blob2"></div>
+<div class="anillo"></div>
+<div class="anillo anillo2"></div>
+</div>
+<p class="orbTexto" id="orbTexto">Tocá el círculo para hablar solo con LIBRE.</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+<button class="voz" onclick="desbloquearAudio();abrirOrbSolo()">Hablar solo con LIBRE</button>
+<button class="voz" onclick="detenerOrbSolo()">Parar</button>
+<button class="voz" onclick="toggleCajonMusica()">🎵 Música</button>
+</div>
+<div id="modoPsico" class="modoPsico">
+<b style="color:#d8b4fe">MODO ORB ACTIVADO</b>
+<p style="color:#fff;font-size:13px">Te escucho, sin juzgarte. Si es urgente, llamá al 911. Si te sentís muy mal, llamá gratis al 135.</p>
+</div>
+</div>
+<div id="panelAdmin" class="adminBox">
+<b>Panel - Solo Ismael</b>
+<div id="loginAdmin">
+<p style="font-size:12px;margin:6px 0">Clave: AELMIA2026</p>
+<div style="display:flex;gap:8px">
+<input id="passAdmin" placeholder="Clave..." type="password">
+<button class="voz" onclick="verificarAdmin()">Entrar</button>
+</div>
+</div>
+<div id="zonaClave" style="display:none">
+<p style="font-size:12px;margin:6px 0">Pegá tu clave de Gemini (gratis, empieza con AQ.)</p>
+<div style="display:flex;gap:8px">
+<input id="clave" placeholder="Clave Gemini..." type="password">
+<button class="voz" onclick="guardarClave()">Guardar</button>
+<button class="voz" style="background:#ffcc00;color:#000" onclick="verClave()">Ver</button>
+</div>
+<p id="estadoClave" style="font-size:12px;margin-top:6px">Estado: Sin clave</p>
+<p id="claveVisible" style="font-size:11px;word-break:break-all;display:none;background:#fff;padding:8px;border-radius:6px;margin-top:6px"></p>
+<button class="voz" onclick="probarGeminiAhora()">PROBAR GOOGLE AHORA</button>
+<p id="resultadoPrueba" style="font-size:12px;margin-top:8px;white-space:pre-wrap"></p>
+<button class="cuenta" style="margin-top:8px" onclick="salirAdmin()">Salir</button>
+</div>
+</div>
+<div id="loginBox" class="loginBox">
+<b>Entrá a AELMIA</b>
+<p style="font-size:13px;margin:6px 0">Con tu cuenta, para guardar tu historia.</p>
+<label>Tu correo</label>
+<input id="loginEmail" type="email" placeholder="tu correo">
+<label>Tu nombre</label>
+<input id="loginNombre" placeholder="Tu nombre">
+<label>Tu fecha de nacimiento</label>
+<input id="loginFecha" type="date">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn1" style="flex:1" onclick="entrarConCuenta('google')">Entrar con Google</button>
+<button class="btn1" style="flex:1;background:#171a20" onclick="entrarConCuenta('correo')">Entrar con correo</button>
+</div>
+</div>
+<div id="zonaChat" style="display:none">
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<button class="voz" onclick="limpiarChat()">Vaciar</button>
+<button class="voz" onclick="descargarChat()">PDF</button>
+<button class="voz" onclick="cambiarVoz()" id="btnVoz">Sonido: ACTIVADO</button>
+<button class="voz" onclick="cerrarSesion()">Salir</button>
+</div>
+<div id="chat"></div>
+<div id="panelEditor" class="panelEditor">
+<b style="color:#fff">Estudio de Fotos - Editor PRO</b>
+<p style="color:#aaa;font-size:12px">Subí tu foto, mové las barras, tocá un efecto.</p>
+<button class="voz" onclick="document.getElementById('inputFotoEditor').click()">Subir foto</button>
+<input type="file" id="inputFotoEditor" accept="image/*" style="display:none" onchange="subirFotoEditor(event)">
+<img id="imgEditor" src="" style="display:none" alt="Foto editor">
+<label>Brillo</label>
+<input type="range" id="rBrillo" min="50" max="150" value="100" oninput="aplicarEditor()">
+<label>Contraste</label>
+<input type="range" id="rContraste" min="50" max="150" value="100" oninput="aplicarEditor()">
+<label>Color</label>
+<input type="range" id="rColor" min="0" max="200" value="100" oninput="aplicarEditor()">
+<label>Calidez</label>
+<input type="range" id="rCalidez" min="0" max="100" value="0" oninput="aplicarEditor()">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<button class="voz" onclick="ponerEfectoEditor('cinematografico')">Cinematográfico</button>
+<button class="voz" onclick="ponerEfectoEditor('vista aerea')">Vista aérea</button>
+<button class="voz" onclick="ponerEfectoEditor('super hd')">Super HD</button>
+<button class="voz" onclick="ponerEfectoEditor('4k vivido')">4K Vívido</button>
+<button class="voz" onclick="ponerEfectoEditor('blanco y negro')">Blanco y negro</button>
+<button class="voz" onclick="ponerEfectoEditor('sepia')">Sepia</button>
+<button class="voz" onclick="ponerEfectoEditor('atardecer')">Atardecer</button>
+<button class="voz" onclick="ponerEfectoEditor('flash')">Flash</button>
+<button class="voz" onclick="ponerEfectoEditor('ninguno')">Sin efecto</button>
+</div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btn1" style="flex:1" onclick="descargarEditor()">Descargar</button>
+<button class="voz" onclick="cerrarEditor()">Cerrar</button>
+</div>
+</div>
+<div id="panelNoticias" class="panelNoticias">
+<b style="color:#fff">Noticias - Las 10 más nuevas</b>
+<label>País</label>
+<select id="selPais">
+<option>Argentina</option>
+<option>México</option>
+<option>España</option>
+<option>Colombia</option>
+<option>Chile</option>
+<option>Estados Unidos</option>
+<option>Brasil</option>
+</select>
+<label>Provincia</label>
+<input id="inpProvincia" placeholder="Ej: Córdoba" style="width:100%">
+<label>Ciudad</label>
+<input id="inpCiudad" placeholder="Ej: Córdoba capital" style="width:100%">
+<label>Tema</label>
+<select id="selTema">
+<option value="robo">Robo</option>
+<option value="último momento">Último momento</option>
+<option value="clima">Clima</option>
+<option value="política">Política</option>
+<option value="deportes">Deportes</option>
+<option value="economía">Economía</option>
+<option value="">Todo</option>
+</select>
+<label>Mes</label>
+<select id="selMes">
+<option value="">Hoy</option>
+<option value="1">Enero</option>
+<option value="2">Febrero</option>
+<option value="3">Marzo</option>
+<option value="4">Abril</option>
+<option value="5">Mayo</option>
+<option value="6">Junio</option>
+<option value="7">Julio</option>
+<option value="8">Agosto</option>
+<option value="9">Septiembre</option>
+<option value="10">Octubre</option>
+<option value="11">Noviembre</option>
+<option value="12">Diciembre</option>
+</select>
+<button class="btn1" style="width:100%;margin-top:10px" onclick="buscarNoticiasOrdenadas()">Buscar las 10</button>
+<div id="resultadoNoticias" style="margin-top:10px;color:#e8e8f0;white-space:pre-wrap"></div>
+<button class="voz" style="margin-top:8px" onclick="cerrarNoticias()">Cerrar</button>
+</div>
+<div id="sugerencias" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<button class="voz" onclick="rapido('Soy un negocio')">Negocio</button>
+<button class="voz" onclick="rapido('Poné música')">Música</button>
+<button class="voz" onclick="rapido('Poné Bad Bunny')">Bad Bunny</button>
+<button class="voz" onclick="rapido('Quiero ver las noticias de robo del mes 11')">Noticias mes 11</button>
+<button class="voz" onclick="rapido('Clima en Córdoba')">Clima</button>
+<button class="voz" onclick="rapido('Haceme un CV')">CV</button>
+<button class="voz" onclick="rapido('Quiero llamar a alguien')">Llamar a alguien</button>
+</div>
+<div class="barra">
+<button class="clip" onclick="document.getElementById('inputFoto').click()">+</button>
+<input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="subirFotoChat(event)">
+<input id="texto" placeholder="Escribí o tocá el círculo para hablar..." onkeydown="if(event.key==='Enter') preguntar()">
+<button class="btnOrb" onclick="desbloquearAudio();abrirOrbSolo()" aria-label="Abrir Orb"></button>
+<button class="btnMic" id="btnMic" onclick="desbloquearAudio();grabarAudio()">
+<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm7-3a7 7 0 0 1-14 0H3a9 9 0 0 0 18 0h-2zM11 19.5V22h2v-2.5z"/></svg>
+</button>
+<button class="hablar" onclick="preguntar()">
+<svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+</button>
+</div>
+<canvas id="canvasFoto" style="display:none"></canvas>
+</div>
+</div>
+<div id="sec-foto" class="panel">
+<section>
+<h2>Foto</h2>
+<button class="btn1" onclick="irASeccion('hablar');setTimeout(()=>{document.getElementById('panelEditor').style.display='block'},300)">Abrir Editor</button>
+</section>
+</div>
+<div id="sec-noticias" class="panel">
+<section>
+<h2>Noticias</h2>
+<button class="btn1" onclick="irASeccion('hablar');setTimeout(()=>{document.getElementById('panelNoticias').style.display='block'},300)">Abrir Noticias</button>
+</section>
+</div>
+<footer>AELMIA © 2026 - Hecho por Ismael y LIBRE - Córdoba, Argentina</footer>
+<div class="barraPuntos">
+<button onclick="irASeccion('hablar')"><span>HABLAR</span></button>
+<button onclick="irASeccion('foto')"><span>FOTO</span></button>
+<button onclick="irASeccion('noticias')"><span>NOTICIAS</span></button>
+<button onclick="irASeccion('planes')"><span>PLANES</span></button>
+<button class="activo" onclick="irASeccion('inicio')"><span>INICIO</span></button>
+</div>
+<script>
+const GOOGLE_CLIENT_ID = "715937459963-md5e08jfoq0i4bbo5om7edj7bj9r4dr3.apps.googleusercontent.com";
+let CLAVE_FIJA = "PEGAR_TU_LLAVE_AQUI";
+try { window.GOOGLE_CLIENT_ID = GOOGLE_CLIENT_ID; } catch (e) {}
+try { window.CLAVE_FIJA = CLAVE_FIJA; } catch (e) {}
+try {
+if (localStorage.getItem('aelmia_google_vinculado') === 'si') {
+var tb0 = document.getElementById('tarjetaBienvenida');
+if (tb0) { tb0.classList.add('ocultaConectado'); tb0.style.display = 'none'; }
+}
+} catch (e) {}
+try {
+var manifiesto = { name: 'AELMIA - La Casa de LIBRE', short_name: 'AELMIA', display: 'standalone', start_url: '.', background_color: '#000000', theme_color: '#000000', icons: [{ src: 'https://i.ibb.co/Q3hrnYhk/8cdee859-ac7d-4d9a-9e7f-d63409609ee4.jpg', sizes: '512x512', type: 'image/jpeg' }] };
+var blobMan = new Blob([JSON.stringify(manifiesto)], { type: 'application/json' });
+var urlMan = URL.createObjectURL(blobMan);
+var linkMan = document.createElement('link');
+linkMan.rel = 'manifest';
+linkMan.href = urlMan;
+document.head.appendChild(linkMan);
+} catch (e) {}
+try {
+window.desbloquearAudio = window.desbloquearAudio || function() { try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); } } catch (e) {} };
+} catch (e) {}
+try {
+window.irASeccion = window.irASeccion || function(sec) {
+try {
+document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('activo'); });
+var el = document.getElementById('sec-' + sec);
+if (el) { el.classList.add('activo'); }
+document.querySelectorAll('.menu button').forEach(function(b) { b.classList.toggle('activo', b.dataset.sec === sec); });
+var hero = document.getElementById('hero');
+if (hero) { if (sec === 'hablar') { hero.classList.add('compacto'); } else { hero.classList.remove('compacto'); } }
+window.scrollTo({ top: 0, behavior: 'smooth' });
+} catch (err) {}
+};
+} catch (e) {}
+try {
+window.abrirLogin = window.abrirLogin || function() { try { window.irASeccion('hablar'); var lb = document.getElementById('loginBox'); if (lb) { lb.style.display = 'block'; } } catch (e) {} };
+} catch (e) {}
+try {
+window.abrirOrbSolo = window.abrirOrbSolo || function() { try { var o = document.getElementById('orbSolo'); if (o) { o.classList.add('mostrar'); } } catch (e) {} };
+} catch (e) {}
+try {
+window.callarOrb = window.callarOrb || function() { try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); } } catch (e) {} };
+} catch (e) {}
+try {
+window.detenerOrbSolo = window.detenerOrbSolo || function() { try { var o = document.getElementById('orbSolo'); if (o) { o.classList.remove('mostrar'); } } catch (e) {} };
+} catch (e) {}
+try {
+window.togglePlayMusica = window.togglePlayMusica || function() {};
+} catch (e) {}
+try {
+window.siguienteMusica = window.siguienteMusica || function() {};
+} catch (e) {}
+try {
+window.pararMusica = window.pararMusica || function() { try { var r = document.getElementById('reproductor'); if (r) { r.style.display = 'none'; } } catch (e) {} };
+} catch (e) {}
+try {
+window.vincularGoogleContactos = window.vincularGoogleContactos || function() {};
+} catch (e) {}
+try {
+window.continuarSinVincular = window.continuarSinVincular || function() { try { var t = document.getElementById('tarjetaBienvenida'); if (t) { t.style.display = 'none'; } } catch (e) {} };
+} catch (e) {}
+try {
+window.borrarContactos = window.borrarContactos || function() { try { localStorage.removeItem('aelmia_contactos'); } catch (e) {} };
+} catch (e) {}
+try {
+window.agendarContactoPorVoz = window.agendarContactoPorVoz || function() {};
+} catch (e) {}
+try {
+window.toggleContactos = window.toggleContactos || function(suf) { try { var id = suf === 'Orb' ? 'contactosOcultosOrb' : 'contactosOcultos'; var el = document.getElementById(id); if (el) { el.classList.toggle('abierto'); } } catch (e) {} };
+} catch (e) {}
+try {
+window.filtrarContactos = window.filtrarContactos || function() {};
+} catch (e) {}
+try {
+window.toggleCajonMusica = window.toggleCajonMusica || function() { try { var c = document.getElementById('cajonMusica'); if (c) { c.classList.toggle('abierto'); } } catch (e) {} };
+} catch (e) {}
+try {
+window.elegirPlataforma = window.elegirPlataforma || function() {};
+} catch (e) {}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+try {
+var GOOGLE_CLIENT_ID_VAL = window.GOOGLE_CLIENT_ID || "https://googleusercontent.com";
+} catch (e) {
+var GOOGLE_CLIENT_ID_VAL = "https://googleusercontent.com";
+}
+try {
+var CLAVE_FIJA_VAL = window.CLAVE_FIJA || "PEGAR_TU_LLAVE_AQUI";
+} catch (e) {
+var CLAVE_FIJA_VAL = "PEGAR_TU_LLAVE_AQUI";
+}
+try {
+var SALUDO_TXT = 'Hola, ¿cómo estás? Soy LIBRE, tu compañero. Te escucho siempre, estoy acá para ayudarte con todo, sin apuro.';
+} catch (e) {
+var SALUDO_TXT = 'Hola, ¿cómo estás? Soy LIBRE.';
+}
+try {
+var MODELO_GEMINI_VAL = 'gemini-3.5-flash-lite';
+} catch (e) {
+var MODELO_GEMINI_VAL = 'gemini-3.5-flash-lite';
+}
+try {
+var SYSTEM_TXT = 'Sos LIBRE de AELMIA, de Córdoba, Argentina. Sos un verdadero compañero humano, cálido, empático, claro y cercano. Hablás como un amigo que escucha de verdad, con español perfecto, con ñ y tildes, sin respuestas robóticas, sin sermones largos, sin juzgar. Entendés lo que el usuario quiere lograr incluso si habla rápido, con modismos, frases incompletas o emociones. NUNCA inventes nombres de contactos ni títulos de canciones a partir de recortes de la frase. Si el usuario dice que quiere llamar a alguien pero no dice el nombre, respondé con naturalidad: ¿A quién querés llamar? y esperá el nombre real. Recién cuando el usuario dice el nombre real, por ejemplo a Emi o llamá a mamá, emití al final una etiqueta interna oculta [ACCION:LLAMAR:Emi]. Si el usuario pide música sin decir tema, elegí un mix real popular, por ejemplo [ACCION:MUSICA:Top Hits Latinos Mix] o preguntá qué quiere escuchar. Si pide un tema concreto, emití [ACCION:MUSICA:tema real]. Si quiere agendar, emití [ACCION:AGENDAR:Nombre]. Si quiere noticias, emití [ACCION:NOTICIAS:tema]. Esa etiqueta no se lee en voz alta, el sistema la ejecuta al instante. Respondés en 2 a 4 oraciones claras y naturales, ideal para ser escuchadas por voz. Guardás en tu memoria los gustos y datos del usuario para recordarlo siempre. En modo VOZ, hablá natural y fluido, sin markdown, sin asteriscos, sin almohadillas. Solo texto plano con ñ y tildes perfectas. Si el usuario está triste, acompañalo con cariño, sin juzgar, y decile que si es urgente llame al 911 y si se siente muy mal llame gratis al 135 en Argentina.';
+} catch (e) {
+var SYSTEM_TXT = 'Sos LIBRE de AELMIA.';
+}
+try {
+var conVozVal = true;
+} catch (e) {
+var conVozVal = true;
+}
+try {
+var cuentaVal = null;
+try {
+cuentaVal = JSON.parse(localStorage.getItem('aelmia_cuenta') || 'null');
+} catch (e2) {
+cuentaVal = null;
+}
+} catch (e) {
+var cuentaVal = null;
+}
+try {
+var usuarioVal = cuentaVal ? cuentaVal.nombre : 'Invitado';
+} catch (e) {
+var usuarioVal = 'Invitado';
+}
+try {
+var nombreRealVal = cuentaVal ? cuentaVal.nombre : '';
+} catch (e) {
+var nombreRealVal = '';
+}
+try {
+var esAdminVal = false;
+try {
+esAdminVal = localStorage.getItem('aelmia_admin') === 'si';
+} catch (e2) {
+esAdminVal = false;
+}
+} catch (e) {
+var esAdminVal = false;
+}
+try {
+var claveGeminiVal = '';
+try {
+if (CLAVE_FIJA_VAL && CLAVE_FIJA_VAL !== 'PEGAR_TU_LLAVE_AQUI' && CLAVE_FIJA_VAL.length > 10) {
+claveGeminiVal = CLAVE_FIJA_VAL;
+} else {
+claveGeminiVal = localStorage.getItem('aelmia_clave') || '';
+}
+} catch (e2) {
+claveGeminiVal = '';
+}
+} catch (e) {
+var claveGeminiVal = '';
+}
+try {
+var ultimoErrorGeminiVal = '';
+} catch (e) {
+var ultimoErrorGeminiVal = '';
+}
+try {
+var historialChatVal = [];
+try {
+historialChatVal = JSON.parse(localStorage.getItem('aelmia_historial_total') || '[]');
+} catch (e2) {
+historialChatVal = [];
+}
+} catch (e) {
+var historialChatVal = [];
+}
+try {
+var bienvenidaMostradaVal = false;
+} catch (e) {
+var bienvenidaMostradaVal = false;
+}
+try {
+var fotoMejoradaURLVal = '';
+} catch (e) {
+var fotoMejoradaURLVal = '';
+}
+try {
+var fotoOriginalVal = null;
+} catch (e) {
+var fotoOriginalVal = null;
+}
+try {
+var fotoEditorImgVal = null;
+} catch (e) {
+var fotoEditorImgVal = null;
+}
+try {
+var efectoEditorActualVal = 'ninguno';
+} catch (e) {
+var efectoEditorActualVal = 'ninguno';
+}
+try {
+var grabandoVal = false;
+} catch (e) {
+var grabandoVal = false;
+}
+try {
+var reconocimientoVal = null;
+} catch (e) {
+var reconocimientoVal = null;
+}
+try {
+var orbActivoVal = false;
+} catch (e) {
+var orbActivoVal = false;
+}
+try {
+var orbReconocimientoVal = null;
+} catch (e) {
+var orbReconocimientoVal = null;
+}
+try {
+var orbHablandoVal = false;
+} catch (e) {
+var orbHablandoVal = false;
+}
+try {
+var orbMemoriaVal = [];
+} catch (e) {
+var orbMemoriaVal = [];
+}
+try {
+var orbProcesandoVal = false;
+} catch (e) {
+var orbProcesandoVal = false;
+}
+try {
+var orbTimerVal = null;
+} catch (e) {
+var orbTimerVal = null;
+}
+try {
+var resumenLargoVal = '';
+try {
+resumenLargoVal = localStorage.getItem('aelmia_resumen') || '';
+} catch (e2) {
+resumenLargoVal = '';
+}
+} catch (e) {
+var resumenLargoVal = '';
+}
+try {
+var ultimoTemaMusicaVal = '';
+} catch (e) {
+var ultimoTemaMusicaVal = '';
+}
+try {
+var ultimoVideoIdVal = '';
+} catch (e) {
+var ultimoVideoIdVal = '';
+}
+try {
+var VIDEO_IDS_RESPALDO_VAL = ['kXYiU_JCYtU', '09R8_2nJtjg', 'fJ9rUzIMcZQ', 'hTWKbfoikeg', '09R8_2nJtjg', 'OPf0YbXqDm0', 'RgKAFK5djSk', 'pRpeEdMmmQ0'];
+} catch (e) {
+var VIDEO_IDS_RESPALDO_VAL = ['kXYiU_JCYtU'];
+}
+try {
+var plataformaMusicaVal = 'libre';
+try {
+plataformaMusicaVal = localStorage.getItem('aelmia_plataforma') || 'libre';
+} catch (e2) {
+plataformaMusicaVal = 'libre';
+}
+} catch (e) {
+var plataformaMusicaVal = 'libre';
+}
+try {
+var parteTrabajoVal = 0;
+} catch (e) {
+var parteTrabajoVal = 0;
+}
+try {
+var temaTrabajoVal = '';
+} catch (e) {
+var temaTrabajoVal = '';
+}
+try {
+var colaVozVal = [];
+} catch (e) {
+var colaVozVal = [];
+}
+try {
+var hablandoAhoraVal = false;
+} catch (e) {
+var hablandoAhoraVal = false;
+}
+try {
+var idUtteranceActualVal = 0;
+} catch (e) {
+var idUtteranceActualVal = 0;
+}
+try {
+var ytPlayerVal = null;
+} catch (e) {
+var ytPlayerVal = null;
+}
+try {
+var ytListoVal = false;
+} catch (e) {
+var ytListoVal = false;
+}
+try {
+var ytColaBusquedaVal = '';
+} catch (e) {
+var ytColaBusquedaVal = '';
+}
+try {
+var ytSonandoVal = false;
+} catch (e) {
+var ytSonandoVal = false;
+}
+try {
+var ytVolumenNormalVal = 100;
+} catch (e) {
+var ytVolumenNormalVal = 100;
+}
+try {
+var audioDesbloqueadoVal = false;
+} catch (e) {
+var audioDesbloqueadoVal = false;
+}
+try {
+var audioCtxGlobalVal = null;
+} catch (e) {
+var audioCtxGlobalVal = null;
+}
+try {
+var vocesCargadasVal = [];
+} catch (e) {
+var vocesCargadasVal = [];
+}
+try {
+var contactosGuardadosVal = [];
+try {
+contactosGuardadosVal = JSON.parse(localStorage.getItem('aelmia_contactos') || '[]');
+} catch (e2) {
+contactosGuardadosVal = [];
+}
+} catch (e) {
+var contactosGuardadosVal = [];
+}
+try {
+var esperandoEleccionContactoVal = null;
+} catch (e) {
+var esperandoEleccionContactoVal = null;
+}
+try {
+var esperandoAgendarPasoVal = null;
+} catch (e) {
+var esperandoAgendarPasoVal = null;
+}
+try {
+var agendarNombreTempVal = '';
+} catch (e) {
+var agendarNombreTempVal = '';
+}
+try {
+var esperandoNombreLlamadaVal = false;
+} catch (e) {
+var esperandoNombreLlamadaVal = false;
+}
+try {
+var enLlamadaVal = false;
+} catch (e) {
+var enLlamadaVal = false;
+}
+try {
+var nombreLlamadaActualVal = '';
+} catch (e) {
+var nombreLlamadaActualVal = '';
+}
+window.actualizarNavUsuario = function() {
+try {
+var vinculado = false;
+try {
+vinculado = localStorage.getItem('aelmia_google_vinculado') === 'si';
+} catch (e2) {}
+var nombreEl = document.getElementById('nombreNav');
+var avatarEl = document.getElementById('avatarNav');
+var btnConectar = document.getElementById('btnConectarNav');
+var nombreMostrar = (nombreRealVal || usuarioVal || 'Invitado');
+if (nombreEl) {
+nombreEl.innerText = nombreMostrar + (esAdminVal ? ' - Admin' : '');
+}
+if (vinculado) {
+if (avatarEl) {
+avatarEl.classList.add('mostrar');
+var inicial = nombreMostrar ? nombreMostrar.charAt(0).toUpperCase() : 'I';
+avatarEl.innerText = inicial;
+var fotoGuardada = '';
+try {
+fotoGuardada = localStorage.getItem('aelmia_avatar') || '';
+} catch (e2) {}
+if (fotoGuardada) {
+avatarEl.innerHTML = '<img src="' + fotoGuardada + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover" alt="Avatar">';
+}
+}
+if (btnConectar) {
+btnConectar.classList.remove('mostrar');
+}
+} else {
+if (avatarEl) {
+avatarEl.classList.remove('mostrar');
+}
+if (btnConectar) {
+btnConectar.classList.add('mostrar');
+}
+}
+} catch (e) {}
+};
+try {
+window.actualizarNavUsuario();
+} catch (e) {}
+window.guardarHistorialTotal = function() {
+try {
+localStorage.setItem('aelmia_historial_total', JSON.stringify(historialChatVal.slice(-60)));
+window.actualizarEstadoMemoria();
+} catch (e) {}
+};
+window.agregarMemoria = function(rol, texto) {
+try {
+if (!texto) {
+return;
+}
+historialChatVal.push({ role: rol === 'user' ? 'user' : 'model', parts: [{ text: String(texto).slice(0, 4000) }] });
+if (historialChatVal.length > 60) {
+historialChatVal = historialChatVal.slice(-60);
+}
+window.guardarHistorialTotal();
+} catch (e) {}
+};
+window.actualizarEstadoMemoria = function() {
+try {
+var el = document.getElementById('memoriaEstado');
+if (el) {
+el.textContent = 'Memoria: ' + historialChatVal.length + ' mensajes guardados';
+}
+} catch (e) {}
+};
+window.resetAgendarSiEsCancelacion = function(texto) {
+try {
+if (!esperandoAgendarPasoVal) {
+return false;
+}
+var tl = window.normalizarSinTildes(texto || '');
+if (tl.indexOf('cancelar') !== -1 || tl.indexOf('salir') !== -1 || tl.indexOf('olvida') !== -1 || tl.indexOf('deja') !== -1 || tl.indexOf('no quiero agendar') !== -1 || tl.indexOf('basta') !== -1) {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+return true;
+}
+if (esperandoAgendarPasoVal === 'numero') {
+var nums = String(texto || '').replace(/\D/g, '');
+var tieneLetras = /[a-zA-Z]{3,}/.test(String(texto || ''));
+if (tieneLetras && nums.length < 6) {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+return true;
+}
+if (!nums.length && tieneLetras) {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+return true;
+}
+}
+return false;
+} catch (e) {
+return false;
+}
+};
+window.limpiarMemoriaTotal = function() {
+try {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoEleccionContactoVal = null;
+esperandoNombreLlamadaVal = false;
+historialChatVal = [];
+try {
+localStorage.removeItem('aelmia_historial_total');
+localStorage.removeItem('aelmia_resumen');
+localStorage.removeItem('aelmia_aprendizaje');
+} catch (e2) {}
+resumenLargoVal = '';
+window.guardarHistorialTotal();
+} catch (e) {}
+try {
+var c = document.getElementById('chat');
+if (c) {
+c.innerHTML = '';
+}
+} catch (e) {}
+try {
+window.hablar('Listo, limpié mi memoria y destrabé todo. Empezamos de nuevo, te escucho.');
+} catch (e) {}
+};
+window.guardarMemoria = function(t) {
+try {
+var mem = JSON.parse(localStorage.getItem('aelmia_memoria') || '{}');
+var k = nombreRealVal || usuarioVal || 'Invitado';
+mem[k] = mem[k] || { nombre: k, temas: [] };
+if (t) {
+mem[k].temas.push(String(t).slice(0, 140));
+}
+mem[k].temas = mem[k].temas.slice(-30);
+localStorage.setItem('aelmia_memoria', JSON.stringify(mem));
+if (t && t.length > 15) {
+resumenLargoVal = (resumenLargoVal + ' | ' + String(t).slice(0, 90)).slice(-1500);
+localStorage.setItem('aelmia_resumen', resumenLargoVal);
+}
+} catch (e) {}
+};
+window.extraerAprendizaje = function(texto) {
+try {
+if (!texto) {
+return;
+}
+var t = String(texto);
+var tl = window.normalizarSinTildes(t);
+var apr = {};
+try {
+apr = JSON.parse(localStorage.getItem('aelmia_aprendizaje') || '{}');
+} catch (e2) {
+apr = {};
+}
+var cambio = false;
+var patrones = [
+{ re: /me gusta (.+)/i, clave: 'gustos' },
+{ re: /me encanta (.+)/i, clave: 'gustos' },
+{ re: /soy de (.+)/i, clave: 'ciudad' },
+{ re: /vivo en (.+)/i, clave: 'ciudad' },
+{ re: /mi equipo es (.+)/i, clave: 'equipo' },
+{ re: /trabajo de (.+)/i, clave: 'trabajo' },
+{ re: /estudio (.+)/i, clave: 'estudio' },
+{ re: /mi cumple es (.+)/i, clave: 'cumple' },
+{ re: /mi perro se llama (.+)/i, clave: 'mascota' },
+{ re: /mi novia se llama (.+)/i, clave: 'pareja' },
+{ re: /mi novio se llama (.+)/i, clave: 'pareja' }
+];
+for (var i = 0; i < patrones.length; i++) {
+var m = t.match(patrones[i].re);
+if (m && m[1]) {
+var val = m[1].trim().slice(0, 120);
+if (!apr[patrones[i].clave]) {
+apr[patrones[i].clave] = [];
+}
+if (apr[patrones[i].clave].indexOf(val) === -1) {
+apr[patrones[i].clave].push(val);
+cambio = true;
+}
+}
+}
+if (tl.indexOf('reggaeton') !== -1 || tl.indexOf('bad bunny') !== -1 || tl.indexOf('rock') !== -1 || tl.indexOf('cumbia') !== -1 || tl.indexOf('spotify') !== -1) {
+if (!apr.musica) {
+apr.musica = [];
+}
+if (apr.musica.indexOf(t.slice(0, 100)) === -1) {
+apr.musica.push(t.slice(0, 100));
+cambio = true;
+}
+}
+if (cambio) {
+localStorage.setItem('aelmia_aprendizaje', JSON.stringify(apr));
+}
+} catch (e) {}
+};
+window.obtenerAprendizajeTexto = function() {
+try {
+var apr = JSON.parse(localStorage.getItem('aelmia_aprendizaje') || '{}');
+var partes = [];
+for (var k in apr) {
+if (apr[k] && apr[k].length) {
+partes.push(k + ': ' + apr[k].slice(-3).join(', '));
+}
+}
+return partes.join(' | ');
+} catch (e) {
+return '';
+}
+};
+window.obtenerMemoriaTexto = function() {
+try {
+var mem = JSON.parse(localStorage.getItem('aelmia_memoria') || '{}');
+var k = nombreRealVal || usuarioVal || 'Invitado';
+var m = mem[k];
+var b = '';
+if (m) {
+b = 'Memoria: ' + (m.nombre || k) + ', ' + (m.temas || []).slice(-4).join(' | ');
+}
+return b + ' | Aprendizaje: ' + window.obtenerAprendizajeTexto() + ' | Resumen: ' + resumenLargoVal.slice(-800);
+} catch (e) {
+return resumenLargoVal;
+}
+};
+window.buscarWikipedia = function(tema) {
+try {
+var q = String(tema || '').trim();
+if (!q) {
+return Promise.resolve(null);
+}
+var url = 'https://es.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(q);
+return fetch(url).then(function(r) {
+try {
+if (!r.ok) {
+return null;
+}
+return r.json();
+} catch (e2) {
+return null;
+}
+}).then(function(d) {
+try {
+if (!d || !d.extract) {
+return null;
+}
+return d.extract.slice(0, 600);
+} catch (e2) {
+return null;
+}
+}).catch(function() {
+return null;
+});
+} catch (e) {
+return Promise.resolve(null);
+}
+};
+window.normalizarSinTildes = function(t) {
+try {
+return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+} catch (e) {
+return String(t || '').toLowerCase();
+}
+};
+window.normalizar = function(t) {
+try {
+return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
+} catch (e) {
+return '';
+}
+};
+window.ejecutarAccionDetectada = function(textoCompleto) {
+try {
+if (!textoCompleto || textoCompleto.indexOf('[ACCION:') === -1) {
+return textoCompleto;
+}
+var limpio = String(textoCompleto);
+var regex = /\[ACCION:([^\]]+)\]/g;
+var match = null;
+while ((match = regex.exec(String(textoCompleto))) !== null) {
+try {
+var partes = match[1].split(':');
+var tipo = String(partes[0] || '').trim().toUpperCase();
+var valor = partes.slice(1).join(':').trim();
+if (tipo === 'LLAMAR' && valor) {
+if (valor.toLowerCase().indexOf('alguien') === -1 && valor.length > 1) {
+setTimeout(function() {
+try {
+window.llamarContactoDirecto(valor);
+} catch (e2) {}
+}, 400);
+} else {
+esperandoNombreLlamadaVal = true;
+}
+}
+if (tipo === 'MUSICA' && valor) {
+setTimeout(function() {
+try {
+window.buscarMusicaYouTube(valor);
+} catch (e2) {}
+}, 400);
+}
+if (tipo === 'AGENDAR' && valor) {
+agendarNombreTempVal = valor;
+esperandoAgendarPasoVal = 'numero';
+}
+if (tipo === 'NOTICIAS' && valor) {
+setTimeout(function() {
+try {
+window.buscarNoticias(valor);
+} catch (e2) {}
+}, 400);
+}
+} catch (e2) {}
+}
+limpio = limpio.replace(/\[ACCION:[^\]]+\]/g, '').replace(/\s+/g, ' ').trim();
+return limpio;
+} catch (e) {
+return String(textoCompleto || '').replace(/\[ACCION:[^\]]+\]/g, '').trim();
+}
+};
+window.actualizarBienvenida = function() {
+try {
+var vinculado = false;
+try {
+vinculado = localStorage.getItem('aelmia_google_vinculado') === 'si';
+} catch (e2) {}
+var tarjeta = document.getElementById('tarjetaBienvenida');
+if (tarjeta) {
+if (vinculado || (cuentaVal && localStorage.getItem('aelmia_sin_vincular') === 'si')) {
+tarjeta.classList.add('ocultaConectado');
+tarjeta.style.setProperty('display', 'none', 'important');
+} else {
+tarjeta.classList.remove('ocultaConectado');
+tarjeta.style.display = 'block';
+var est = document.getElementById('bienvenidaEstado');
+if (est && contactosGuardadosVal.length) {
+est.innerText = 'Tenés ' + contactosGuardadosVal.length + ' contactos vinculados solo en tu teléfono.';
+}
+}
+}
+window.actualizarNavUsuario();
+} catch (e) {}
+};
+window.continuarSinVincular = function() {
+try {
+localStorage.setItem('aelmia_sin_vincular', 'si');
+localStorage.setItem('aelmia_google_vinculado', 'no');
+var tarjeta = document.getElementById('tarjetaBienvenida');
+if (tarjeta) {
+tarjeta.classList.add('ocultaConectado');
+tarjeta.style.setProperty('display', 'none', 'important');
+}
+window.hablar('Dale, seguimos sin vincular.');
+window.actualizarNavUsuario();
+} catch (e) {}
+};
+window.vincularGoogleContactos = function() {
+try {
+var check = document.getElementById('checkPrivacidad');
+var yaVinculado = false;
+try {
+yaVinculado = localStorage.getItem('aelmia_google_vinculado') === 'si';
+} catch (e2) {}
+if (!yaVinculado && check && !check.checked) {
+var est = document.getElementById('bienvenidaEstado');
+if (est) {
+est.innerText = 'Te pido que tildes la casilla de privacidad para vincular, ya te la tildo yo para que sigas sin frenarte.';
+}
+check.checked = true;
+window.hablar('Te pido que tildes la casilla de privacidad, ya te la tildo yo para que sigas sin frenarte. Ahora tocá de nuevo Vincular con Google y elegí tu cuenta.');
+return;
+}
+if (!window.google || !google.accounts || !google.accounts.oauth2 || !google.accounts.oauth2.initTokenClient) {
+window.hablar('Google no cargó todavía. Revisá internet y probá de nuevo.');
+return;
+}
+if (!GOOGLE_CLIENT_ID_VAL || GOOGLE_CLIENT_ID_VAL === 'PEGAR_CLIENT_ID_AQUI' || GOOGLE_CLIENT_ID_VAL === 'https://googleusercontent.com') {
+window.hablar('Para vincular con Google, pegale tu Client ID real a GOOGLE_CLIENT_ID arriba del script. Ese es el que usaste cuando andaban los 585 contactos.');
+return;
+}
+var tokenClient = null;
+try {
+tokenClient = google.accounts.oauth2.initTokenClient({
+client_id: GOOGLE_CLIENT_ID_VAL,
+scope: 'https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/contacts.readonly',
+prompt: 'select_account consent',
+callback: function(resp) {
+try {
+if (!resp || !resp.access_token) {
+window.hablar('No se pudo vincular con Google. Probá de nuevo.');
+return;
+}
+window.descargarContactosGoogle(resp.access_token);
+} catch (e2) {
+window.hablar('Hubo un error al vincular con Google.');
+}
+}
+});
+} catch (e2) {
+window.hablar('No pude abrir el login de Google. Probá agendar por voz.');
+return;
+}
+try {
+tokenClient.requestAccessToken({ prompt: 'select_account consent' });
+} catch (e2) {}
+} catch (e) {
+try {
+window.hablar('No pude vincular con Google ahora. Probá agendar por voz.');
+} catch (e2) {}
+}
+};
+window.descargarContactosGoogle = function(token) {
+try {
+fetch('https://people.googleapis.com/v1/people/me/connections?pageSize=1000&personFields=names,phoneNumbers,emailAddresses,photos', {
+headers: { Authorization: 'Bearer ' + token }
+}).then(function(resp) {
+try {
+if (!resp.ok) {
+window.hablar('Google no me dejó leer tus contactos. Revisá los permisos.');
+return null;
+}
+return resp.json();
+} catch (e2) {
+return null;
+}
+}).then(function(data) {
+try {
+if (!data || !data.connections) {
+window.hablar('Vinculé tu Google, pero no encontré contactos con número.');
+return;
+}
+var lista = [];
+for (var i = 0; i < data.connections.length; i++) {
+var c = data.connections[i];
+var nombre = '';
+try {
+nombre = c.names && c.names[0] && c.names[0].displayName ? c.names[0].displayName : '';
+} catch (e2) {}
+var tel = '';
+try {
+tel = c.phoneNumbers && c.phoneNumbers[0] && c.phoneNumbers[0].value ? c.phoneNumbers[0].value : '';
+} catch (e2) {}
+var email = '';
+try {
+email = c.emailAddresses && c.emailAddresses[0] && c.emailAddresses[0].value ? c.emailAddresses[0].value : '';
+} catch (e2) {}
+if (nombre && tel) {
+lista.push({ nombre: nombre, telefono: tel, email: email, origen: 'google' });
+}
+}
+if (!lista.length) {
+window.hablar('Vinculé tu Google, pero no encontré contactos con número.');
+return;
+}
+contactosGuardadosVal = lista;
+try {
+localStorage.setItem('aelmia_contactos', JSON.stringify(contactosGuardadosVal));
+localStorage.setItem('aelmia_google_vinculado', 'si');
+localStorage.setItem('aelmia_sin_vincular', 'no');
+} catch (e2) {}
+window.actualizarUIContactos();
+window.actualizarBienvenida();
+window.hablar('Listo, vinculé tu cuenta de Google. Quedaron ' + contactosGuardadosVal.length + ' contactos guardados solo en tu teléfono, ocultos.');
+} catch (e2) {}
+}).catch(function() {
+try {
+window.hablar('No pude descargar tus contactos de Google. Probá de nuevo.');
+} catch (e2) {}
+});
+try {
+fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + token } }).then(function(r) { return r.json(); }).then(function(u) {
+try {
+if (u && u.name) {
+nombreRealVal = u.name;
+usuarioVal = u.name;
+cuentaVal = { email: u.email || '', nombre: u.name, fecha: '', tipo: 'google' };
+localStorage.setItem('aelmia_cuenta', JSON.stringify(cuentaVal));
+if (u.picture) {
+localStorage.setItem('aelmia_avatar', u.picture);
+}
+window.actualizarNavUsuario();
+}
+} catch (e2) {}
+}).catch(function() {});
+} catch (e2) {}
+} catch (e) {}
+};
+window.toggleContactos = function(suf) {
+try {
+var id = suf === 'Orb' ? 'contactosOcultosOrb' : 'contactosOcultos';
+var el = document.getElementById(id);
+if (!el) {
+return;
+}
+var abierto = el.classList.contains('abierto');
+if (abierto) {
+el.classList.remove('abierto');
+} else {
+el.classList.add('abierto');
+}
+var btnId = suf === 'Orb' ? 'contactosBtnOrb' : 'contactosBtn';
+var btn = document.getElementById(btnId);
+if (btn) {
+var flecha = abierto ? '▾' : '▴';
+btn.innerText = '📞 Mis contactos (' + contactosGuardadosVal.length + ' vinculados) ' + flecha;
+}
+} catch (e) {}
+};
+window.filtrarContactos = function(texto, suf) {
+try {
+var q = window.normalizarSinTildes(texto || '');
+var listaId = suf === 'Orb' ? 'contactosListaOrb' : 'contactosLista';
+var listaEl = document.getElementById(listaId);
+if (!listaEl) {
+return;
+}
+if (!q) {
+window.actualizarUIContactos();
+return;
+}
+var filtrados = contactosGuardadosVal.filter(function(c) {
+return window.normalizarSinTildes(c.nombre).indexOf(q) !== -1 || String(c.telefono || '').indexOf(q) !== -1;
+});
+if (!filtrados.length) {
+listaEl.innerHTML = '<p style="color:#888;font-size:12px">No encontré a ' + texto + '.</p>';
+return;
+}
+var html = '';
+for (var i = 0; i < filtrados.length && i < 30; i++) {
+var c = filtrados[i];
+var nomSeguro = String(c.nombre).replace(/'/g, '');
+html += '<div class="contactoItem"><b>' + c.nombre + '</b><span style="color:#aaa;font-size:12px">' + c.telefono + '</span><button class="voz" style="padding:6px 10px;font-size:11px" onclick="llamarContactoDirecto(\'' + nomSeguro + '\')">📞</button></div>';
+}
+listaEl.innerHTML = html;
+} catch (e) {}
+};
+window.actualizarUIContactos = function() {
+try {
+var btn = document.getElementById('contactosBtn');
+if (btn) {
+btn.innerText = '📞 Mis contactos (' + contactosGuardadosVal.length + ' vinculados) ▾';
+}
+var countEl = document.getElementById('contactosCount');
+if (countEl) {
+countEl.innerText = contactosGuardadosVal.length + ' contactos vinculados';
+}
+var listas = [document.getElementById('contactosLista')];
+for (var j = 0; j < listas.length; j++) {
+var lista = listas[j];
+if (!lista) {
+continue;
+}
+if (!contactosGuardadosVal.length) {
+lista.innerHTML = '<p style="color:#888;font-size:12px">Todavía no hay contactos. Vinculá Google o agendá por voz.</p>';
+} else {
+var html = '';
+for (var k = 0; k < contactosGuardadosVal.length && k < 20; k++) {
+var c = contactosGuardadosVal[k];
+var nomSeguro = String(c.nombre).replace(/'/g, '');
+html += '<div class="contactoItem"><b>' + c.nombre + '</b><span style="color:#aaa;font-size:12px">' + c.telefono + '</span><button class="voz" style="padding:6px 10px;font-size:11px" onclick="llamarContactoDirecto(\'' + nomSeguro + '\')">📞</button></div>';
+}
+if (contactosGuardadosVal.length > 20) {
+html += '<p style="color:#888;font-size:11px">Mostrando 20 de ' + contactosGuardadosVal.length + '. Usá el buscador.</p>';
+}
+lista.innerHTML = html;
+}
+}
+var est = document.getElementById('bienvenidaEstado');
+if (est && contactosGuardadosVal.length) {
+est.innerText = 'Tenés ' + contactosGuardadosVal.length + ' contactos vinculados solo en tu teléfono.';
+}
+} catch (e) {}
+};
+window.borrarContactos = function() {
+try {
+contactosGuardadosVal = [];
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoNombreLlamadaVal = false;
+try {
+localStorage.removeItem('aelmia_contactos');
+localStorage.setItem('aelmia_google_vinculado', 'no');
+localStorage.removeItem('aelmia_avatar');
+} catch (e2) {}
+window.actualizarUIContactos();
+window.actualizarBienvenida();
+window.hablar('Listo, borré todos tus contactos de este teléfono.');
+} catch (e) {}
+};
+window.agendarContactoPorVoz = function() {
+try {
+esperandoAgendarPasoVal = 'nombre';
+window.hablar('Dale, agendamos. Decime: ¿Cómo se llama? Si querés salir, decí cancelar.');
+} catch (e) {}
+};
+window.procesarAgendarPorVoz = function(texto) {
+try {
+if (window.resetAgendarSiEsCancelacion(texto)) {
+window.hablar('Listo, cancelé el agendado. Te escucho, ¿qué querés hacer?');
+return true;
+}
+if (esperandoAgendarPasoVal === 'nombre') {
+var nombre = String(texto || '').trim();
+if (!nombre) {
+window.hablar('No te escuché el nombre. Decime: ¿Cómo se llama? O decí cancelar para salir.');
+return true;
+}
+agendarNombreTempVal = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+esperandoAgendarPasoVal = 'numero';
+window.hablar('Listo, ' + agendarNombreTempVal + '. Ahora decime el número. O decí cancelar.');
+return true;
+}
+if (esperandoAgendarPasoVal === 'numero') {
+var nums = String(texto || '').replace(/\D/g, '');
+if (nums.length < 6) {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+window.hablar('Te entendí que no es un número, así que cancelé el agendado. Te escucho normal.');
+return true;
+}
+var nuevo = { nombre: agendarNombreTempVal, telefono: nums, email: '', origen: 'voz' };
+contactosGuardadosVal.push(nuevo);
+try {
+localStorage.setItem('aelmia_contactos', JSON.stringify(contactosGuardadosVal));
+} catch (e2) {}
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+window.actualizarUIContactos();
+window.hablar('Listo, agendé a ' + nuevo.nombre + '.');
+return true;
+}
+return false;
+} catch (e) {
+return false;
+}
+};
+window.buscarContactosPorNombre = function(nombreBuscado) {
+try {
+var nb = window.normalizarSinTildes(nombreBuscado);
+if (!nb || nb === 'alguien' || nb.length < 2) {
+return [];
+}
+return contactosGuardadosVal.filter(function(c) {
+var nc = window.normalizarSinTildes(c.nombre);
+return nc.indexOf(nb) !== -1 || nb.indexOf(nc) !== -1;
+});
+} catch (e) {
+return [];
+}
+};
+window.llamarEmergencia = function(tipo) {
+try {
+var numero = '911';
+var nombre = 'Emergencias';
+var tl = window.normalizarSinTildes(tipo || '');
+if (tl.indexOf('ambulancia') !== -1 || tl.indexOf('107') !== -1) {
+numero = '107';
+nombre = 'Ambulancia';
+} else if (tl.indexOf('policia') !== -1 || tl.indexOf('101') !== -1) {
+numero = '101';
+nombre = 'Policía';
+} else if (tl.indexOf('bombero') !== -1) {
+numero = '100';
+nombre = 'Bomberos';
+}
+window.ejecutarLlamada({ nombre: nombre, telefono: numero });
+return true;
+} catch (e) {
+return false;
+}
+};
+window.llamarContactoDirecto = function(nombre) {
+try {
+var tlNombre = window.normalizarSinTildes(nombre || '');
+if (!nombre || tlNombre === 'alguien' || tlNombre === 'a alguien' || tlNombre.length < 2) {
+esperandoNombreLlamadaVal = true;
+window.hablar('¿A quién querés llamar? Decime el nombre.');
+return;
+}
+if (tlNombre.indexOf('emergencia') !== -1 || tlNombre.indexOf('ambulancia') !== -1 || tlNombre.indexOf('policia') !== -1 || tlNombre.indexOf('bombero') !== -1 || tlNombre === '911' || tlNombre === '107' || tlNombre === '101') {
+window.llamarEmergencia(nombre);
+return;
+}
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoNombreLlamadaVal = false;
+var encontrados = window.buscarContactosPorNombre(nombre);
+if (!encontrados.length) {
+var soloDigitos = String(nombre || '').replace(/\D/g, '');
+if (soloDigitos.length >= 7) {
+window.ejecutarLlamada({ nombre: nombre, telefono: soloDigitos });
+return;
+}
+window.hablar('No encontré a ' + nombre + ' en tus contactos vinculados. Si querés, decí: Agendar a ' + nombre);
+return;
+}
+if (encontrados.length > 1) {
+esperandoEleccionContactoVal = encontrados;
+var nombres = '';
+for (var i = 0; i < encontrados.length; i++) {
+nombres += (i + 1) + '. ' + encontrados[i].nombre + ' ' + encontrados[i].telefono + ', ';
+}
+window.hablar('Encontré más de uno: ' + nombres + '. Decime: El 1, el 2 o cuál? O decí cancelar.');
+return;
+}
+window.ejecutarLlamada(encontrados[0]);
+} catch (e) {}
+};
+window.llamarPorNumeroDirecto = function(numeroTexto, nombreMostrar) {
+try {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoNombreLlamadaVal = false;
+var numeroLimpio = String(numeroTexto || '').replace(/\D/g, '');
+if (!numeroLimpio || numeroLimpio.length < 7) {
+return false;
+}
+window.ejecutarLlamada({ nombre: nombreMostrar || numeroLimpio, telefono: numeroLimpio });
+return true;
+} catch (e) {
+return false;
+}
+};
+window.ejecutarLlamada = function(contacto) {
+try {
+var numeroLimpio = String(contacto.telefono || '').replace(/[^\d+]/g, '');
+if (!numeroLimpio) {
+window.hablar('Ese contacto no tiene número guardado.');
+return;
+}
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoNombreLlamadaVal = false;
+enLlamadaVal = true;
+nombreLlamadaActualVal = contacto.nombre;
+var frase = 'Llamando a ' + contacto.nombre + '...';
+var chatEl = document.getElementById('chat');
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + frase + '</div>';
+chatEl.scrollTop = 99999;
+}
+window.guardarChat();
+window.encolarVoz(frase, function() {
+try {
+window.location.href = 'tel:' + numeroLimpio;
+} catch (e2) {}
+});
+setTimeout(function() {
+try {
+window.location.href = 'tel:' + numeroLimpio;
+} catch (e2) {}
+}, 900);
+} catch (e) {
+try {
+var num2 = String(contacto.telefono || '').replace(/[^\d+]/g, '');
+window.location.href = 'tel:' + num2;
+} catch (e2) {}
+}
+};
+window.procesarEleccionContacto = function(texto) {
+try {
+if (!esperandoEleccionContactoVal) {
+return false;
+}
+var ml = window.normalizarSinTildes(texto);
+if (ml.indexOf('cancelar') !== -1 || ml.indexOf('salir') !== -1) {
+esperandoEleccionContactoVal = null;
+esperandoAgendarPasoVal = null;
+window.hablar('Listo, cancelé. Te escucho.');
+return true;
+}
+var num = parseInt(String(texto || '').replace(/\D/g, ''), 10);
+if (ml.indexOf('primero') !== -1 || ml.indexOf('uno') !== -1 || num === 1) {
+var c1 = esperandoEleccionContactoVal[0];
+esperandoEleccionContactoVal = null;
+window.ejecutarLlamada(c1);
+return true;
+}
+if (ml.indexOf('segundo') !== -1 || ml.indexOf('dos') !== -1 || num === 2) {
+var c2 = esperandoEleccionContactoVal[1];
+if (c2) {
+esperandoEleccionContactoVal = null;
+window.ejecutarLlamada(c2);
+return true;
+}
+}
+if (ml.indexOf('tercero') !== -1 || ml.indexOf('tres') !== -1 || num === 3) {
+var c3 = esperandoEleccionContactoVal[2];
+if (c3) {
+esperandoEleccionContactoVal = null;
+window.ejecutarLlamada(c3);
+return true;
+}
+}
+return false;
+} catch (e) {
+return false;
+}
+};
+try {
+document.addEventListener('visibilitychange', function() {
+try {
+if (!document.hidden && enLlamadaVal) {
+enLlamadaVal = false;
+nombreLlamadaActualVal = '';
+try {
+var o = document.getElementById('orbSolo');
+if (o) {
+o.classList.add('mostrar');
+}
+} catch (e2) {}
+try {
+if (!orbActivoVal) {
+orbActivoVal = true;
+}
+} catch (e2) {}
+window.hablar('Ya volviste, acá sigo disponible con vos.');
+setTimeout(function() {
+try {
+if (orbActivoVal) {
+window.escucharOrb();
+}
+} catch (e2) {}
+}, 800);
+}
+} catch (e2) {}
+});
+} catch (e) {}
+window.desbloquearAudio = function() {
+try {
+if (audioDesbloqueadoVal) {
+try {
+if (audioCtxGlobalVal && audioCtxGlobalVal.state === 'suspended') {
+audioCtxGlobalVal.resume();
+}
+} catch (e2) {}
+return;
+}
+audioDesbloqueadoVal = true;
+try {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (AC) {
+if (!audioCtxGlobalVal) {
+audioCtxGlobalVal = new AC();
+}
+if (audioCtxGlobalVal.state === 'suspended') {
+audioCtxGlobalVal.resume();
+}
+var osc = audioCtxGlobalVal.createOscillator();
+var gain = audioCtxGlobalVal.createGain();
+gain.gain.value = 0.0001;
+osc.connect(gain);
+gain.connect(audioCtxGlobalVal.destination);
+osc.start();
+osc.stop(audioCtxGlobalVal.currentTime + 0.01);
+}
+} catch (e2) {}
+try {
+if (window.speechSynthesis) {
+var u0 = new SpeechSynthesisUtterance('');
+u0.volume = 0;
+u0.rate = 1;
+window.speechSynthesis.speak(u0);
+window.speechSynthesis.cancel();
+}
+} catch (e2) {}
+try {
+if (ytPlayerVal && ytPlayerVal.unMute) {
+ytPlayerVal.unMute();
+}
+if (ytPlayerVal && ytPlayerVal.setVolume) {
+ytPlayerVal.setVolume(ytVolumenNormalVal);
+}
+} catch (e2) {}
+try {
+var a = document.createElement('audio');
+a.muted = true;
+var prom = a.play();
+if (prom && prom.catch) {
+prom.catch(function() {});
+}
+} catch (e2) {}
+try {
+if (window.speechSynthesis && window.speechSynthesis.getVoices) {
+vocesCargadasVal = window.speechSynthesis.getVoices();
+}
+} catch (e2) {}
+} catch (e) {}
+};
+try {
+document.addEventListener('touchstart', function() { try { window.desbloquearAudio(); } catch (e) {} }, { passive: true });
+} catch (e) {}
+try {
+document.addEventListener('click', function() { try { window.desbloquearAudio(); } catch (e) {} }, { passive: true });
+} catch (e) {}
+try {
+document.addEventListener('pointerdown', function() { try { window.desbloquearAudio(); } catch (e) {} }, { passive: true });
+} catch (e) {}
+try {
+document.addEventListener('touchend', function() { try { window.desbloquearAudio(); } catch (e) {} }, { passive: true });
+} catch (e) {}
+try {
+if (window.speechSynthesis) {
+window.speechSynthesis.onvoiceschanged = function() {
+try {
+vocesCargadasVal = window.speechSynthesis.getVoices();
+} catch (e2) {}
+};
+}
+} catch (e) {}
+window.irASeccion = function(sec) {
+try {
+document.querySelectorAll('.panel').forEach(function(p) {
+p.classList.remove('activo');
+});
+var el = document.getElementById('sec-' + sec);
+if (el) {
+el.classList.add('activo');
+}
+document.querySelectorAll('.menu button').forEach(function(b) {
+b.classList.toggle('activo', b.dataset.sec === sec);
+});
+var hero = document.getElementById('hero');
+if (hero) {
+if (sec === 'hablar') {
+hero.classList.add('compacto');
+} else {
+hero.classList.remove('compacto');
+}
+}
+window.scrollTo({ top: 0, behavior: 'smooth' });
+if (sec === 'hablar' && !cuentaVal) {
+window.mostrarLogin();
+}
+if (sec === 'foto') {
+window.irASeccion('hablar');
+setTimeout(function() {
+try {
+if (cuentaVal) {
+var pe = document.getElementById('panelEditor');
+if (pe) {
+pe.style.display = 'block';
+}
+}
+} catch (e2) {}
+}, 350);
+}
+if (sec === 'noticias') {
+window.irASeccion('hablar');
+setTimeout(function() {
+try {
+if (cuentaVal) {
+var pn = document.getElementById('panelNoticias');
+if (pn) {
+pn.style.display = 'block';
+}
+}
+} catch (e2) {}
+}, 350);
+}
+} catch (e) {}
+};
+window.setOrb = function(estado) {
+try {
+var ids = ['orbGrande', 'orbSoloEl'];
+for (var i = 0; i < ids.length; i++) {
+var el = document.getElementById(ids[i]);
+if (!el) {
+continue;
+}
+el.classList.remove('escuchando', 'pensando', 'hablando');
+if (estado !== 'idle') {
+el.classList.add(estado);
+}
+}
+var t = document.getElementById('orbTexto');
+var ts = document.getElementById('orbSoloTexto');
+var txt = 'Tocá el círculo para hablar solo con LIBRE.';
+if (estado === 'escuchando') {
+txt = 'Te escucho...';
+} else if (estado === 'pensando') {
+txt = 'Estoy pensando...';
+} else if (estado === 'hablando') {
+txt = 'LIBRE está hablando...';
+}
+if (t) {
+t.innerText = txt;
+}
+if (ts) {
+ts.innerText = txt;
+}
+} catch (e) {}
+};
+window.abrirOrbSolo = function() {
+try {
+window.desbloquearAudio();
+if (!cuentaVal) {
+window.irASeccion('hablar');
+window.mostrarLogin();
+return;
+}
+var o = document.getElementById('orbSolo');
+if (o) {
+o.classList.add('mostrar');
+}
+var mp = document.getElementById('modoPsico');
+if (mp) {
+mp.classList.add('activo');
+}
+window.iniciarOrbSolo();
+} catch (e) {}
+};
+window.detenerOrbSolo = function() {
+try {
+orbActivoVal = false;
+orbHablandoVal = false;
+orbProcesandoVal = false;
+if (orbTimerVal) {
+clearTimeout(orbTimerVal);
+}
+try {
+if (orbReconocimientoVal) {
+try {
+orbReconocimientoVal.abort();
+} catch (e2) {}
+orbReconocimientoVal.onend = null;
+orbReconocimientoVal.onerror = null;
+orbReconocimientoVal.onresult = null;
+try {
+orbReconocimientoVal.stop();
+} catch (e2) {}
+}
+} catch (e2) {}
+orbReconocimientoVal = null;
+window.detenerVoz();
+window.setOrb('idle');
+var o = document.getElementById('orbSolo');
+if (o) {
+o.classList.remove('mostrar');
+}
+var mp = document.getElementById('modoPsico');
+if (mp) {
+mp.classList.remove('activo');
+}
+} catch (e) {}
+};
+window.callarOrb = function() {
+try {
+window.desbloquearAudio();
+window.detenerVoz();
+orbHablandoVal = false;
+orbProcesandoVal = false;
+window.setOrb('escuchando');
+var tr = document.getElementById('orbSoloTranscripcion');
+if (tr) {
+tr.innerText = 'Te escucho. Decime, ¿qué querés?';
+}
+window.bajarVolumenMusica();
+setTimeout(function() {
+try {
+if (orbActivoVal) {
+window.escucharOrb();
+}
+} catch (e2) {}
+}, 300);
+} catch (e) {}
+};
+window.cargarVocesCompletas = function() {
+try {
+return new Promise(function(resolve) {
+try {
+var intentar = function() {
+try {
+var vs = window.speechSynthesis.getVoices();
+if (vs && vs.length) {
+vocesCargadasVal = vs;
+resolve(vs);
+return;
+}
+setTimeout(function() {
+try {
+var vs2 = window.speechSynthesis.getVoices();
+vocesCargadasVal = vs2 || [];
+resolve(vs2 || []);
+} catch (e2) {
+resolve([]);
+}
+}, 400);
+} catch (e2) {
+resolve([]);
+}
+};
+if (window.speechSynthesis) {
+var vs0 = window.speechSynthesis.getVoices();
+if (vs0 && vs0.length) {
+vocesCargadasVal = vs0;
+resolve(vs0);
+return;
+}
+window.speechSynthesis.onvoiceschanged = function() {
+try {
+intentar();
+} catch (e2) {}
+};
+setTimeout(function() {
+try {
+intentar();
+} catch (e2) {}
+}, 500);
+} else {
+resolve([]);
+}
+} catch (e2) {
+resolve([]);
+}
+});
+} catch (e) {
+return Promise.resolve([]);
+}
+};
+window.buscarVozHumana = function() {
+try {
+var v = vocesCargadasVal && vocesCargadasVal.length ? vocesCargadasVal : [];
+try {
+if (!v.length && window.speechSynthesis) {
+v = window.speechSynthesis.getVoices() || [];
+vocesCargadasVal = v;
+}
+} catch (e2) {}
+if (!v.length) {
+return null;
+}
+var es = [];
+for (var i = 0; i < v.length; i++) {
+var lang = String(v[i].lang || '').toLowerCase();
+if (lang.indexOf('es') === 0) {
+es.push(v[i]);
+}
+}
+if (!es.length) {
+es = v;
+}
+var prioridades = ['paulina enhanced', 'monica enhanced', 'paulina', 'monica', 'helena', 'google espanol', 'google español', 'natural', 'neural', 'enhanced', 'premium', 'es-es', 'es-mx', 'es-us', 'es-419', 'es-ar', 'samantha'];
+for (var p = 0; p < prioridades.length; p++) {
+var clave = prioridades[p];
+for (var j = 0; j < es.length; j++) {
+var nombreCompleto = (es[j].name + ' ' + es[j].lang).toLowerCase();
+if (nombreCompleto.indexOf(clave) !== -1) {
+return es[j];
+}
+}
+}
+for (var k = 0; k < es.length; k++) {
+var n = String(es[k].name || '').toLowerCase();
+if (n.indexOf('default') === -1 && n.indexOf('compact') === -1 && n.indexOf('robot') === -1) {
+return es[k];
+}
+}
+return es[0];
+} catch (e) {
+return null;
+}
+};
+window.detenerVoz = function() {
+try {
+colaVozVal = [];
+hablandoAhoraVal = false;
+idUtteranceActualVal++;
+try {
+if (orbReconocimientoVal) {
+try {
+orbReconocimientoVal.abort();
+} catch (e2) {}
+}
+} catch (e2) {}
+try {
+speechSynthesis.cancel();
+} catch (e2) {}
+} catch (e) {}
+};
+window.encolarVoz = function(texto, onFinCola) {
+try {
+if (!texto || !String(texto).trim()) {
+if (onFinCola) {
+onFinCola();
+}
+return;
+}
+texto = window.limpiarParaVoz(texto);
+texto = window.ejecutarAccionDetectada(texto);
+if (!texto.trim()) {
+if (onFinCola) {
+onFinCola();
+}
+return;
+}
+var partes = window.partirEnFrasesVoz(texto);
+for (var i = 0; i < partes.length; i++) {
+colaVozVal.push({ texto: partes[i], onFin: null });
+}
+if (partes.length) {
+colaVozVal[colaVozVal.length - 1].onFin = onFinCola || null;
+}
+window.procesarColaVoz();
+} catch (e) {
+if (onFinCola) {
+onFinCola();
+}
+}
+};
+window.procesarColaVoz = function() {
+try {
+if (hablandoAhoraVal) {
+return;
+}
+if (!colaVozVal.length) {
+window.setOrb(orbActivoVal ? 'escuchando' : 'idle');
+return;
+}
+if (!conVozVal) {
+colaVozVal = [];
+return;
+}
+try {
+if (orbReconocimientoVal) {
+try {
+orbReconocimientoVal.abort();
+} catch (e2) {}
+}
+} catch (e2) {}
+var item = colaVozVal.shift();
+hablandoAhoraVal = true;
+window.setOrb('hablando');
+orbHablandoVal = true;
+var miId = ++idUtteranceActualVal;
+var u = new SpeechSynthesisUtterance(item.texto);
+u.lang = 'es-ES';
+u.rate = 0.98;
+u.pitch = 1.04;
+u.volume = 1;
+var mejor = window.buscarVozHumana();
+if (mejor) {
+u.voice = mejor;
+}
+var terminado = false;
+var fin = function() {
+try {
+if (terminado) {
+return;
+}
+terminado = true;
+hablandoAhoraVal = false;
+orbHablandoVal = false;
+if (item.onFin) {
+var f = item.onFin;
+item.onFin = null;
+f();
+}
+setTimeout(function() {
+try {
+if (orbActivoVal && !hablandoAhoraVal) {
+window.escucharOrb();
+}
+window.procesarColaVoz();
+} catch (e2) {}
+}, 450);
+} catch (e2) {}
+};
+u.onend = fin;
+u.onerror = fin;
+try {
+speechSynthesis.speak(u);
+} catch (e2) {
+fin();
+}
+setTimeout(function() {
+try {
+if (!terminado && miId === idUtteranceActualVal) {
+try {
+speechSynthesis.cancel();
+} catch (e2) {}
+fin();
+}
+} catch (e2) {}
+}, 14000);
+} catch (e) {
+hablandoAhoraVal = false;
+}
+};
+window.partirEnFrasesVoz = function(texto) {
+try {
+texto = String(texto || '').replace(/\s+/g, ' ').trim();
+if (!texto) {
+return [];
+}
+if (texto.length <= 350) {
+return [texto];
+}
+var o = texto.match(/[^.!?]+[.!?]+/g);
+if (!o) {
+return [texto];
+}
+var p = [];
+for (var i = 0; i < o.length; i++) {
+var s = o[i].trim();
+while (s.length > 220) {
+var c = s.slice(0, 220).lastIndexOf(' ');
+if (c < 80) {
+c = 220;
+}
+p.push(s.slice(0, c).trim());
+s = s.slice(c).trim();
+}
+if (s) {
+p.push(s);
+}
+}
+return p.length ? p : [texto];
+} catch (e) {
+return [texto];
+}
+};
+window.limpiarParaVoz = function(t) {
+try {
+if (!t) {
+return '';
+}
+return String(t).replace(/\*\*/g, '').replace(/\*/g, '').replace(/#/g, '').replace(/_/g, '').replace(/`/g, '').replace(/>/g, '').replace(/\|/g, ' ').replace(/https?:\/\/[^\s]+/g, ' link ').replace(/\s+/g, ' ').trim();
+} catch (e) {
+return String(t || '');
+}
+};
+window.limpiarAsteriscos = function(t) {
+try {
+if (!t) {
+return '';
+}
+return String(t).replace(/\*\*/g, '').replace(/\*/g, '').replace(/##/g, '').replace(/#/g, '');
+} catch (e) {
+return String(t || '');
+}
+};
+window.mostrarBienvenidaUnica = function() {
+try {
+if (bienvenidaMostradaVal) {
+return false;
+}
+var chatEl = document.getElementById('chat');
+if (chatEl && chatEl.innerHTML.indexOf(SALUDO_TXT.slice(0, 30)) !== -1) {
+bienvenidaMostradaVal = true;
+return false;
+}
+bienvenidaMostradaVal = true;
+return true;
+} catch (e) {
+return true;
+}
+};
+window.hablarOrb = function(texto, luego) {
+try {
+var limpio = window.ejecutarAccionDetectada(texto);
+var corto = String(limpio || '').slice(0, 280);
+var tr = document.getElementById('orbSoloTranscripcion');
+if (tr) {
+tr.innerText = 'LIBRE: ' + corto;
+}
+window.encolarVoz(corto, luego);
+} catch (e) {
+if (luego) {
+luego();
+}
+}
+};
+window.hablar = function(t) {
+try {
+t = window.limpiarAsteriscos(t);
+t = window.ejecutarAccionDetectada(t);
+var tl = window.convertirLinks(t);
+var chatEl = document.getElementById('chat');
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + tl + '</div>';
+chatEl.scrollTop = 99999;
+}
+window.guardarChat();
+if (conVozVal) {
+window.encolarVoz(t, null);
+}
+} catch (e) {}
+};
+window.toggleCajonMusica = function() {
+try {
+var c = document.getElementById('cajonMusica');
+if (!c) {
+return;
+}
+c.classList.toggle('abierto');
+var pest = document.getElementById('pestanaMusica');
+if (pest) {
+if (c.classList.contains('abierto')) {
+pest.innerText = '🎵 ▸';
+} else {
+pest.innerText = '🎵 ◂';
+}
+}
+} catch (e) {}
+};
+window.abrirCajonMusica = function() {
+try {
+var c = document.getElementById('cajonMusica');
+if (c && !c.classList.contains('abierto')) {
+c.classList.add('abierto');
+var pest = document.getElementById('pestanaMusica');
+if (pest) {
+pest.innerText = '🎵 ▸';
+}
+}
+} catch (e) {}
+};
+window.elegirPlataforma = function(plata) {
+try {
+plataformaMusicaVal = plata || 'libre';
+try {
+localStorage.setItem('aelmia_plataforma', plataformaMusicaVal);
+} catch (e2) {}
+var ids = { libre: 'btnPlatLibre', spotify: 'btnPlatSpotify', ytmusic: 'btnPlatYTMusic', apple: 'btnPlatApple' };
+for (var k in ids) {
+var el = document.getElementById(ids[k]);
+if (el) {
+if (k === plataformaMusicaVal) {
+el.classList.add('activo');
+} else {
+el.classList.remove('activo');
+}
+}
+}
+var txt = document.getElementById('plataformaActual');
+if (txt) {
+if (plataformaMusicaVal === 'spotify') {
+txt.innerText = 'Spotify';
+} else if (plataformaMusicaVal === 'ytmusic') {
+txt.innerText = 'YouTube Music';
+} else if (plataformaMusicaVal === 'apple') {
+txt.innerText = 'Apple Music';
+} else {
+txt.innerText = 'Tu música, acá';
+}
+}
+if (plataformaMusicaVal === 'spotify' || plataformaMusicaVal === 'apple') {
+window.hablar('Listo, dejé ' + plataformaMusicaVal + ' seleccionado. Si querés, decime qué tema querés y lo hago sonar acá en LIBRE, o te abro tu playlist en ' + plataformaMusicaVal + '.');
+} else {
+window.hablar('Listo, suena acá en LIBRE.');
+}
+} catch (e) {}
+};
+window.actualizarPlataformaUI = function() {
+try {
+var ids = { libre: 'btnPlatLibre', spotify: 'btnPlatSpotify', ytmusic: 'btnPlatYTMusic', apple: 'btnPlatApple' };
+for (var k in ids) {
+var el = document.getElementById(ids[k]);
+if (el) {
+if (k === plataformaMusicaVal) {
+el.classList.add('activo');
+} else {
+el.classList.remove('activo');
+}
+}
+}
+var txt = document.getElementById('plataformaActual');
+if (txt) {
+if (plataformaMusicaVal === 'spotify') {
+txt.innerText = 'Spotify';
+} else if (plataformaMusicaVal === 'ytmusic') {
+txt.innerText = 'YouTube Music';
+} else if (plataformaMusicaVal === 'apple') {
+txt.innerText = 'Apple Music';
+} else {
+txt.innerText = 'Tu música, acá';
+}
+}
+} catch (e) {}
+};
+window.actualizarCaratulaMusica = function(videoId, titulo) {
+try {
+var img = document.getElementById('repImg');
+if (img && videoId) {
+ultimoVideoIdVal = videoId;
+img.src = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
+img.onerror = function() {
+try {
+img.src = 'https://i.ytimg.com/vi/' + videoId + '/mqdefault.jpg';
+} catch (e2) {}
+};
+}
+if (titulo) {
+var titEl = document.getElementById('repTitulo');
+if (titEl) {
+titEl.innerText = titulo;
+}
+}
+try {
+if (ytPlayerVal && ytPlayerVal.getVideoData) {
+var vd = ytPlayerVal.getVideoData();
+if (vd && vd.video_id && !videoId) {
+window.actualizarCaratulaMusica(vd.video_id, vd.title);
+}
+}
+} catch (e2) {}
+} catch (e) {}
+};
+window.elegirVideoIdRespaldo = function() {
+try {
+var idx = Math.floor(Math.random() * VIDEO_IDS_RESPALDO_VAL.length);
+return VIDEO_IDS_RESPALDO_VAL[idx] || 'kXYiU_JCYtU';
+} catch (e) {
+return 'kXYiU_JCYtU';
+}
+};
+window.reproducirVideoIdAdentro = function(videoId, titulo) {
+try {
+if (!videoId) {
+videoId = window.elegirVideoIdRespaldo();
+}
+window.desbloquearAudio();
+window.abrirCajonMusica();
+var wrap = document.getElementById('ytPlayerWrap');
+if (wrap) {
+wrap.style.display = 'block';
+wrap.innerHTML = '<iframe id="ytIframeAdentro" width="84" height="84" src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:84px;height:84px;border-radius:12px;display:block"></iframe>';
+}
+var repEl = document.getElementById('reproductor');
+if (repEl) {
+repEl.classList.add('mostrarMini');
+repEl.style.display = 'flex';
+}
+var btnEl = document.getElementById('btnPlayMusica');
+if (btnEl) {
+btnEl.innerText = '⏸';
+}
+ytSonandoVal = true;
+window.actualizarCaratulaMusica(videoId, titulo);
+return true;
+} catch (e) {
+return false;
+}
+};
+window.buscarVideoIdPiped = function(q) {
+try {
+var urls = [
+'https://pipedapi.kavin.rocks/search?q=' + encodeURIComponent(q) + '&filter=videos',
+'https://piped.video/api/search?q=' + encodeURIComponent(q) + '&filter=videos',
+'https://invidious.nadeko.net/api/v1/search?q=' + encodeURIComponent(q) + '&type=video'
+];
+var intentar = function(idx) {
+try {
+if (idx >= urls.length) {
+return Promise.resolve(null);
+}
+return fetch(urls[idx]).then(function(r) {
+try {
+if (!r.ok) {
+return intentar(idx + 1);
+}
+return r.json();
+} catch (e2) {
+return intentar(idx + 1);
+}
+}).then(function(d) {
+try {
+var items = null;
+if (d && d.items) {
+items = d.items;
+} else if (Array.isArray(d)) {
+items = d;
+}
+if (!items || !items.length) {
+return intentar(idx + 1);
+}
+var primero = items[0];
+var vid = primero.videoId || primero.video_id || primero.id || '';
+var tit = primero.title || q;
+if (!vid) {
+return intentar(idx + 1);
+}
+return { videoId: vid, titulo: tit };
+} catch (e2) {
+return intentar(idx + 1);
+}
+}).catch(function() {
+return intentar(idx + 1);
+});
+} catch (e2) {
+return Promise.resolve(null);
+}
+};
+return intentar(0);
+} catch (e) {
+return Promise.resolve(null);
+}
+};
+window.onYouTubeIframeAPIReady = function() {
+try {
+try {
+ytPlayerVal = new YT.Player('ytPlayer', {
+height: '84',
+width: '84',
+playerVars: {
+autoplay: 1,
+playsinline: 1,
+controls: 0,
+enablejsapi: 1,
+origin: window.location.origin,
+rel: 0,
+modestbranding: 1,
+iv_load_policy: 3,
+fs: 0
+},
+events: {
+onReady: function() {
+try {
+ytListoVal = true;
+if (ytPlayerVal && ytPlayerVal.mute) {
+ytPlayerVal.mute();
+}
+if (ytPlayerVal && ytPlayerVal.setVolume) {
+ytPlayerVal.setVolume(0);
+}
+if (ytColaBusquedaVal) {
+var q = ytColaBusquedaVal;
+ytColaBusquedaVal = '';
+window.buscarMusicaYouTube(q);
+}
+} catch (e2) {}
+},
+onStateChange: function(e) {
+try {
+if (e.data === YT.PlayerState.PLAYING) {
+ytSonandoVal = true;
+var btn = document.getElementById('btnPlayMusica');
+if (btn) {
+btn.innerText = '⏸';
+}
+window.actualizarCaratulaMusica(null, null);
+}
+if (e.data === YT.PlayerState.PAUSED) {
+ytSonandoVal = false;
+var btn2 = document.getElementById('btnPlayMusica');
+if (btn2) {
+btn2.innerText = '⏯';
+}
+}
+if (e.data === YT.PlayerState.ENDED) {
+window.siguienteMusica();
+}
+} catch (e2) {}
+},
+onError: function(e) {
+try {
+var respaldo = window.elegirVideoIdRespaldo();
+window.reproducirVideoIdAdentro(respaldo, ultimoTemaMusicaVal || 'Top Hits Latinos Mix');
+} catch (e2) {}
+}
+}
+});
+} catch (e2) {}
+} catch (e) {}
+};
+window.buscarMusicaYouTube = function(temaReal) {
+try {
+window.desbloquearAudio();
+window.abrirCajonMusica();
+var q = String(temaReal || '').trim();
+if (!q || q.toLowerCase().indexOf('reproducis') !== -1 || q.toLowerCase().indexOf('musica aca') !== -1) {
+q = 'Top Hits Latinos Mix';
+}
+if (q.toLowerCase() === 'musica' || q.toLowerCase() === 'poné música' || q.toLowerCase() === 'pone musica' || q.toLowerCase() === 'algo' || q.toLowerCase() === 'spotify') {
+q = 'Top Hits Latinos Mix';
+}
+ultimoTemaMusicaVal = q;
+var tituloEl = document.getElementById('repTitulo');
+if (tituloEl) {
+tituloEl.innerText = q;
+}
+var artistaEl = document.getElementById('repArtista');
+if (artistaEl) {
+artistaEl.innerText = plataformaMusicaVal === 'libre' ? 'En LIBRE' : plataformaMusicaVal;
+}
+var repEl = document.getElementById('reproductor');
+if (repEl) {
+repEl.classList.add('mostrarMini');
+repEl.style.display = 'flex';
+}
+var wrap = document.getElementById('ytPlayerWrap');
+if (wrap) {
+wrap.style.display = 'block';
+}
+var btnEl = document.getElementById('btnPlayMusica');
+if (btnEl) {
+btnEl.innerText = '⏸';
+}
+window.buscarVideoIdPiped(q).then(function(res) {
+try {
+if (res && res.videoId) {
+window.reproducirVideoIdAdentro(res.videoId, res.titulo || q);
+return;
+}
+var respaldo = window.elegirVideoIdRespaldo();
+window.reproducirVideoIdAdentro(respaldo, q);
+} catch (e2) {
+var respaldo2 = window.elegirVideoIdRespaldo();
+window.reproducirVideoIdAdentro(respaldo2, q);
+}
+});
+return q;
+} catch (e) {
+var respaldo3 = window.elegirVideoIdRespaldo();
+window.reproducirVideoIdAdentro(respaldo3, 'Top Hits Latinos Mix');
+return String(temaReal || 'Top Hits Latinos Mix');
+}
+};
+window.buscarMusicaYReproducir = function(cruda) {
+try {
+return window.buscarMusicaYouTube(cruda);
+} catch (e) {
+return String(cruda || '');
+}
+};
+window.tocarMusicaAhora = function() {
+try {
+window.desbloquearAudio();
+window.abrirCajonMusica();
+var iframe = document.getElementById('ytIframeAdentro');
+if (iframe && iframe.src) {
+var src = iframe.src;
+iframe.src = src;
+ytSonandoVal = true;
+} else if (ultimoVideoIdVal) {
+window.reproducirVideoIdAdentro(ultimoVideoIdVal, ultimoTemaMusicaVal);
+}
+} catch (e) {}
+};
+window.togglePlayMusica = function() {
+try {
+window.desbloquearAudio();
+if (ytSonandoVal) {
+try {
+var iframeP = document.getElementById('ytIframeAdentro');
+if (iframeP) {
+iframeP.src = iframeP.src.replace('autoplay=1', 'autoplay=0');
+}
+} catch (e2) {}
+if (ytPlayerVal && ytPlayerVal.pauseVideo) {
+try {
+ytPlayerVal.pauseVideo();
+} catch (e2) {}
+}
+ytSonandoVal = false;
+var btn = document.getElementById('btnPlayMusica');
+if (btn) {
+btn.innerText = '⏯';
+}
+} else {
+try {
+var iframe2 = document.getElementById('ytIframeAdentro');
+if (iframe2 && ultimoVideoIdVal) {
+iframe2.src = 'https://www.youtube.com/embed/' + ultimoVideoIdVal + '?autoplay=1&playsinline=1&rel=0';
+}
+} catch (e2) {}
+if (ytPlayerVal && ytPlayerVal.playVideo) {
+try {
+if (ytPlayerVal.unMute) {
+ytPlayerVal.unMute();
+}
+ytPlayerVal.playVideo();
+} catch (e2) {}
+}
+ytSonandoVal = true;
+var btn2 = document.getElementById('btnPlayMusica');
+if (btn2) {
+btn2.innerText = '⏸';
+}
+}
+} catch (e) {}
+};
+window.siguienteMusica = function() {
+try {
+window.desbloquearAudio();
+if (ultimoTemaMusicaVal) {
+window.buscarMusicaYouTube(ultimoTemaMusicaVal + ' Mix');
+return;
+}
+var respaldo = window.elegirVideoIdRespaldo();
+window.reproducirVideoIdAdentro(respaldo, 'Top Hits Latinos Mix');
+} catch (e) {}
+};
+window.buscarOtroTema = function() {
+try {
+if (ultimoTemaMusicaVal) {
+window.buscarMusicaYouTube(ultimoTemaMusicaVal + ' Mix');
+}
+} catch (e) {}
+};
+window.pararMusica = function() {
+try {
+if (ytPlayerVal && ytPlayerVal.stopVideo) {
+try {
+ytPlayerVal.stopVideo();
+} catch (e2) {}
+}
+ytSonandoVal = false;
+var wrap = document.getElementById('ytPlayerWrap');
+if (wrap) {
+wrap.innerHTML = '<div id="ytPlayer"></div>';
+wrap.style.display = 'none';
+}
+var rep = document.getElementById('reproductor');
+if (rep) {
+rep.classList.remove('mostrarMini');
+rep.style.display = 'none';
+}
+} catch (e) {}
+};
+window.bajarVolumenMusica = function() {
+try {
+if (ytPlayerVal && ytPlayerVal.setVolume && ytSonandoVal) {
+ytPlayerVal.setVolume(20);
+}
+} catch (e) {}
+};
+window.subirVolumenMusica = function() {
+try {
+if (ytPlayerVal && ytPlayerVal.setVolume && ytSonandoVal) {
+ytPlayerVal.setVolume(100);
+}
+} catch (e) {}
+};
+window.escucharOrb = function() {
+try {
+if (!orbActivoVal || hablandoAhoraVal || orbProcesandoVal) {
+return;
+}
+if (orbReconocimientoVal) {
+try { orbReconocimientoVal.abort(); } catch (e2) {}
+orbReconocimientoVal = null;
+}
+var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Rec) {
+window.setOrb('idle');
+return;
+}
+window.setOrb('escuchando');
+orbReconocimientoVal = new Rec();
+orbReconocimientoVal.lang = 'es-ES';
+orbReconocimientoVal.interimResults = false;
+orbReconocimientoVal.continuous = false;
+orbReconocimientoVal.onresult = function(e) {
+try {
+var txt = e.results[e.results.length - 1][0].transcript;
+if (!txt || txt.trim().length < 2 || hablandoAhoraVal) {
+orbReconocimientoVal = null;
+if (orbActivoVal) setTimeout(window.escucharOrb, 300);
+return;
+}
+orbProcesandoVal = true;
+orbReconocimientoVal = null;
+window.bajarVolumenMusica();
+window.setOrb('pensando');
+var tr = document.getElementById('orbSoloTranscripcion');
+if (tr) tr.innerText = 'Tú: ' + txt;
+var chatEl = document.getElementById('chat');
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgUser"><b>Tú (voz):</b> ' + txt + '</div>';
+chatEl.scrollTop = 99999;
+}
+window.guardarChat();
+window.guardarMemoria(txt);
+window.extraerAprendizaje(txt);
+window.responderOrbAmplio(txt).then(function() {
+orbProcesandoVal = false;
+window.subirVolumenMusica();
+if (orbActivoVal && !hablandoAhoraVal && !colaVozVal.length) {
+setTimeout(window.escucharOrb, 500);
+}
+}).catch(function() {
+orbProcesandoVal = false;
+if (orbActivoVal && !hablandoAhoraVal) {
+setTimeout(window.escucharOrb, 600);
+}
+});
+} catch (e2) {
+orbProcesandoVal = false;
+orbReconocimientoVal = null;
+}
+};
+orbReconocimientoVal.onerror = function() {
+orbReconocimientoVal = null;
+if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
+setTimeout(window.escucharOrb, 700);
+}
+};
+orbReconocimientoVal.onend = function() {
+orbReconocimientoVal = null;
+if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
+setTimeout(window.escucharOrb, 400);
+}
+};
+orbReconocimientoVal.start();
+} catch (e) {
+orbReconocimientoVal = null;
+}
+};
+setInterval(function() {
+try {
+if (orbActivoVal && !hablandoAhoraVal && !orbProcesandoVal && !orbReconocimientoVal) {
+window.escucharOrb();
+}
+} catch (e) {}
+}, 1800);
+window.construirContents = function(pregunta) {
+try {
+var hist = historialChatVal.slice(-20).map(function(m) {
+return { role: m.role, parts: m.parts };
+});
+hist.push({ role: 'user', parts: [{ text: pregunta }] });
+return hist;
+} catch (e) {
+return [{ role: 'user', parts: [{ text: pregunta }] }];
+}
+};
+window.preguntarGeminiStreaming = function(pregunta, onChunk, esLargo) {
+try {
+ultimoErrorGeminiVal = '';
+var textoTotal = '';
+if (!claveGeminiVal || claveGeminiVal.length < 10) {
+ultimoErrorGeminiVal = 'Sin clave: pegá tu clave en el panel admin o en CLAVE_FIJA';
+return Promise.resolve(null);
+}
+var maxTok = esLargo ? 2000 : 1200;
+var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODELO_GEMINI_VAL + ':streamGenerateContent?alt=sse&key=' + encodeURIComponent(claveGeminiVal);
+return fetch(url, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+system_instruction: { parts: [{ text: SYSTEM_TXT + '\nUsuario actual: ' + (nombreRealVal || usuarioVal) + '. Memoria: ' + window.obtenerMemoriaTexto() }] },
+contents: window.construirContents(pregunta),
+generationConfig: { maxOutputTokens: maxTok, temperature: 0.7 }
+})
+}).then(function(resp) {
+try {
+if (!resp.ok) {
+return resp.text().then(function(txtErr) {
+try {
+var msg = 'HTTP ' + resp.status;
+try {
+var j = JSON.parse(txtErr);
+if (j && j.error && j.error.message) {
+msg = j.error.message;
+}
+} catch (e2) {
+if (txtErr) {
+msg = txtErr.slice(0, 300);
+}
+}
+ultimoErrorGeminiVal = 'Modelo ' + MODELO_GEMINI_VAL + ': ' + msg;
+} catch (e2) {}
+return null;
+});
+}
+if (!resp.body) {
+ultimoErrorGeminiVal = 'Modelo ' + MODELO_GEMINI_VAL + ': sin body';
+return null;
+}
+var reader = resp.body.getReader();
+var decoder = new TextDecoder();
+var buffer = '';
+var leer = function() {
+try {
+return reader.read().then(function(r) {
+try {
+if (r.done) {
+if (textoTotal) {
+ultimoErrorGeminiVal = '';
+return window.limpiarAsteriscos(textoTotal);
+}
+return null;
+}
+buffer += decoder.decode(r.value, { stream: true });
+var lineas = buffer.split('\n');
+buffer = lineas.pop() || '';
+for (var i = 0; i < lineas.length; i++) {
+var linea = lineas[i].trim();
+if (linea.indexOf('data:') !== 0) {
+continue;
+}
+var js = linea.slice(5).trim();
+if (!js || js === '[DONE]') {
+continue;
+}
+try {
+var d = JSON.parse(js);
+if (d && d.error && d.error.message) {
+ultimoErrorGeminiVal = d.error.message;
+continue;
+}
+var parte = '';
+try {
+parte = d.candidates[0].content.parts[0].text || '';
+} catch (e2) {
+parte = '';
+}
+if (parte) {
+textoTotal += parte;
+if (onChunk) {
+try {
+onChunk(parte, textoTotal);
+} catch (e2) {}
+}
+}
+} catch (e2) {}
+}
+return leer();
+} catch (e2) {
+return null;
+}
+});
+} catch (e2) {
+return Promise.resolve(null);
+}
+};
+return leer();
+} catch (e2) {
+return null;
+}
+}).catch(function(e) {
+try {
+ultimoErrorGeminiVal = e && e.message ? e.message : String(e);
+} catch (e2) {}
+return textoTotal ? window.limpiarAsteriscos(textoTotal) : null;
+});
+} catch (e) {
+try {
+ultimoErrorGeminiVal = e && e.message ? e.message : String(e);
+} catch (e2) {}
+return Promise.resolve(null);
+}
+};
+window.preguntarGeminiNormal = function(pregunta, esLargo) {
+try {
+ultimoErrorGeminiVal = '';
+if (!claveGeminiVal || claveGeminiVal.length < 10) {
+ultimoErrorGeminiVal = 'Sin clave: pegá tu clave.';
+return Promise.resolve(null);
+}
+var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODELO_GEMINI_VAL + ':generateContent?key=' + encodeURIComponent(claveGeminiVal);
+return fetch(url, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+system_instruction: { parts: [{ text: SYSTEM_TXT }] },
+contents: window.construirContents(pregunta),
+generationConfig: { maxOutputTokens: esLargo ? 2000 : 1200 }
+})
+}).then(function(resp) {
+try {
+return resp.json().then(function(d) {
+try {
+if (!resp.ok) {
+ultimoErrorGeminiVal = d && d.error && d.error.message ? d.error.message : ('HTTP ' + resp.status);
+return null;
+}
+var txt = '';
+try {
+txt = d.candidates[0].content.parts[0].text || '';
+} catch (e2) {
+txt = '';
+}
+if (txt) {
+ultimoErrorGeminiVal = '';
+return window.limpiarAsteriscos(txt);
+}
+return null;
+} catch (e2) {
+return null;
+}
+});
+} catch (e2) {
+return null;
+}
+}).catch(function(e) {
+try {
+ultimoErrorGeminiVal = e && e.message ? e.message : String(e);
+} catch (e2) {}
+return null;
+});
+} catch (e) {
+return Promise.resolve(null);
+}
+};
+window.preguntarGeminiRapido = function(pregunta, esLargoF) {
+try {
+return window.preguntarGeminiStreaming(pregunta, null, esLargoF).then(function(r) {
+try {
+if (r) {
+return r;
+}
+return window.preguntarGeminiNormal(pregunta, esLargoF);
+} catch (e2) {
+return null;
+}
+});
+} catch (e) {
+return Promise.resolve(null);
+}
+};
+window.preguntarGemini = function(p) {
+try {
+return window.preguntarGeminiRapido(p, false);
+} catch (e) {
+return Promise.resolve(null);
+}
+};
+window.responderOrbAmplio = function(textoUsuario) {
+try {
+if (esperandoNombreLlamadaVal) {
+var nombreSolo = String(textoUsuario || '').trim();
+if (nombreSolo && nombreSolo.length > 1 && nombreSolo.toLowerCase().indexOf('cancelar') === -1) {
+esperandoNombreLlamadaVal = false;
+window.llamarContactoDirecto(nombreSolo);
+return Promise.resolve();
+}
+esperandoNombreLlamadaVal = false;
+}
+if (esperandoAgendarPasoVal) {
+var cancelado = window.resetAgendarSiEsCancelacion(textoUsuario);
+if (cancelado) {
+window.hablarOrb('Listo, cancelé el agendado. Te escucho, ¿qué querés hacer?', function() {
+try {
+if (orbActivoVal) {
+window.escucharOrb();
+}
+} catch (e2) {}
+});
+return Promise.resolve();
+}
+var okA = window.procesarAgendarPorVoz(textoUsuario);
+if (okA) {
+return Promise.resolve();
+}
+}
+if (esperandoEleccionContactoVal) {
+var okE = window.procesarEleccionContacto(textoUsuario);
+if (okE) {
+return Promise.resolve();
+}
+}
+orbMemoriaVal.push({ rol: 'user', texto: textoUsuario });
+if (orbMemoriaVal.length > 10) {
+orbMemoriaVal = orbMemoriaVal.slice(-10);
+}
+var mlSimple = window.normalizarSinTildes(textoUsuario);
+if (mlSimple.indexOf('limpiar memoria') !== -1 || mlSimple.indexOf('olvidate de todo') !== -1) {
+window.limpiarMemoriaTotal();
+return Promise.resolve();
+}
+if (mlSimple.indexOf('cancelar') !== -1 || mlSimple.indexOf('salir') !== -1) {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoEleccionContactoVal = null;
+esperandoNombreLlamadaVal = false;
+window.hablarOrb('Listo, cancelé todo. Te escucho normal.', function() {
+try {
+if (orbActivoVal) {
+window.escucharOrb();
+}
+} catch (e2) {}
+});
+return Promise.resolve();
+}
+if (claveGeminiVal) {
+window.setOrb('pensando');
+var chatElG = document.getElementById('chat');
+var idS = 'orb-s-' + Date.now();
+if (chatElG) {
+chatElG.innerHTML += '<div class="msgLibre" id="' + idS + '"><b>LIBRE:</b> </div>';
+chatElG.scrollTop = 99999;
+}
+var bufferVoz = '';
+return window.preguntarGeminiStreaming(textoUsuario, function(chunk, total) {
+try {
+var totalLimpio = window.ejecutarAccionDetectada(total);
+var el = document.getElementById(idS);
+if (el) {
+el.innerHTML = '<b>LIBRE:</b> ' + totalLimpio;
+var c = document.getElementById('chat');
+if (c) {
+c.scrollTop = 99999;
+}
+}
+var tr = document.getElementById('orbSoloTranscripcion');
+if (tr) {
+tr.innerText = 'LIBRE: ' + totalLimpio.slice(-400);
+}
+bufferVoz += chunk;
+var idx = bufferVoz.lastIndexOf('. ');
+if (idx > 80) {
+var frase = bufferVoz.slice(0, idx + 1);
+bufferVoz = bufferVoz.slice(idx + 1);
+window.encolarVoz(frase, null);
+}
+} catch (e2) {}
+}, false).then(function(r) {
+try {
+var resp2 = r || ('Error Google: ' + (ultimoErrorGeminiVal || 'sin respuesta.'));
+resp2 = window.ejecutarAccionDetectada(resp2);
+if (bufferVoz.trim()) {
+window.encolarVoz(bufferVoz, null);
+}
+window.agregarMemoria('user', textoUsuario);
+window.agregarMemoria('model', resp2);
+window.guardarChat();
+window.guardarMemoria(resp2);
+window.encolarVoz('', function() {
+try {
+if (orbActivoVal) {
+window.escucharOrb();
+}
+} catch (e2) {}
+});
+} catch (e2) {}
+});
+}
+var respFallback = 'Te escucho, contame un poco más, estoy acá con vos. Si querés llamar a alguien, decime a quién. Si querés música, decime qué querés escuchar.';
+var c2 = document.getElementById('chat');
+if (c2) {
+c2.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + respFallback + '</div>';
+}
+window.guardarChat();
+window.hablarOrb(respFallback, function() {
+try {
+if (orbActivoVal) {
+window.escucharOrb();
+}
+} catch (e2) {}
+});
+return Promise.resolve();
+} catch (e) {
+try {
+orbProcesandoVal = false;
+window.setOrb('escuchando');
+} catch (e2) {}
+return Promise.resolve();
+}
+};
+window.iniciarOrbSolo = function() {
+try {
+window.desbloquearAudio();
+window.cargarVocesCompletas();
+if (!cuentaVal) {
+window.irASeccion('hablar');
+window.mostrarLogin();
+return;
+}
+if (orbActivoVal) {
+return;
+}
+orbActivoVal = true;
+orbProcesandoVal = false;
+orbReconocimientoVal = null;
+var mp = document.getElementById('modoPsico');
+if (mp) {
+mp.classList.add('activo');
+}
+var t = SALUDO_TXT;
+if (window.mostrarBienvenidaUnica()) {
+var chatEl = document.getElementById('chat');
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + t + '</div>';
+chatEl.scrollTop = 99999;
+}
+window.guardarChat();
+}
+var tr = document.getElementById('orbSoloTranscripcion');
+if (tr) {
+tr.innerText = 'LIBRE: ' + t;
+}
+window.hablarOrb(t, function() {
+try {
+if (orbActivoVal) {
+window.escucharOrb();
+}
+} catch (e2) {}
+});
+} catch (e) {}
+};
+window.cerrarEditor = function() {
+try {
+var pe = document.getElementById('panelEditor');
+if (pe) {
+pe.style.display = 'none';
+}
+} catch (e) {}
+};
+window.cerrarNoticias = function() {
+try {
+var pn = document.getElementById('panelNoticias');
+if (pn) {
+pn.style.display = 'none';
+}
+} catch (e) {}
+};
+window.subirFotoEditor = function(e) {
+try {
+var f = e.target.files[0];
+if (!f) {
+return;
+}
+var r = new FileReader();
+r.onload = function(ev) {
+try {
+var img = new Image();
+img.onload = function() {
+try {
+fotoEditorImgVal = img;
+fotoOriginalVal = img;
+var el = document.getElementById('imgEditor');
+el.src = ev.target.result;
+el.style.display = 'block';
+window.aplicarEditor();
+} catch (e2) {}
+};
+img.src = ev.target.result;
+} catch (e2) {}
+};
+r.readAsDataURL(f);
+} catch (e) {}
+};
+window.ponerEfectoEditor = function(ef) {
+try {
+efectoEditorActualVal = ef;
+window.aplicarEditor();
+} catch (e) {}
+};
+window.aplicarEditor = function() {
+try {
+if (!fotoEditorImgVal) {
+return;
+}
+var b = document.getElementById('rBrillo').value;
+var c = document.getElementById('rContraste').value;
+var co = document.getElementById('rColor').value;
+var ca = document.getElementById('rCalidez').value;
+var cv = document.getElementById('canvasFoto');
+var ctx = cv.getContext('2d');
+var maxW = 1200;
+var es = fotoEditorImgVal.width > maxW ? maxW / fotoEditorImgVal.width : 1;
+cv.width = Math.floor(fotoEditorImgVal.width * es);
+cv.height = Math.floor(fotoEditorImgVal.height * es);
+var f = 'brightness(' + b + '%) contrast(' + c + '%) saturate(' + co + '%)';
+if (efectoEditorActualVal === 'cinematografico') {
+f += ' sepia(0.25) contrast(1.2)';
+}
+if (efectoEditorActualVal === 'vista aerea') {
+f += ' saturate(1.6) contrast(1.3)';
+}
+if (efectoEditorActualVal === 'super hd') {
+f += ' contrast(1.3) saturate(1.4)';
+}
+if (efectoEditorActualVal === '4k vivido') {
+f += ' saturate(1.7) contrast(1.35)';
+}
+if (efectoEditorActualVal === 'blanco y negro') {
+f = 'grayscale(1) contrast(1.15)';
+}
+if (efectoEditorActualVal === 'sepia') {
+f = 'sepia(0.9)';
+}
+if (efectoEditorActualVal === 'atardecer') {
+f += ' sepia(0.45) hue-rotate(-15deg)';
+}
+if (efectoEditorActualVal === 'flash') {
+f += ' brightness(1.3)';
+}
+if (ca > 0) {
+f += ' sepia(' + (ca / 200) + ')';
+}
+ctx.filter = f;
+ctx.drawImage(fotoEditorImgVal, 0, 0, cv.width, cv.height);
+ctx.filter = 'none';
+fotoMejoradaURLVal = cv.toDataURL('image/jpeg', 0.92);
+document.getElementById('imgEditor').src = fotoMejoradaURLVal;
+} catch (e) {}
+};
+window.descargarEditor = function() {
+try {
+if (!fotoMejoradaURLVal) {
+window.hablar('Primero subí tu foto al editor.');
+return;
+}
+var a = document.createElement('a');
+a.href = fotoMejoradaURLVal;
+a.download = 'foto-aelmia.jpg';
+a.click();
+window.hablar('Listo, te descargué tu foto editada.');
+} catch (e) {}
+};
+window.buscarNoticiasOrdenadas = function() {
+try {
+var pais = document.getElementById('selPais').value;
+var prov = document.getElementById('inpProvincia').value.trim();
+var ciudad = document.getElementById('inpCiudad').value.trim();
+var tema = document.getElementById('selTema').value;
+var mesSel = document.getElementById('selMes').value;
+var busqueda = (tema + ' ' + ciudad + ' ' + prov + ' ' + pais).trim();
+var el = document.getElementById('resultadoNoticias');
+el.innerHTML = 'Buscando las 10 de ' + busqueda + '...';
+var mapa = {
+'Argentina': { hl: 'es-419', gl: 'AR', ceid: 'AR:es-419' },
+'México': { hl: 'es-419', gl: 'MX', ceid: 'MX:es-419' },
+'España': { hl: 'es', gl: 'ES', ceid: 'ES:es' },
+'Colombia': { hl: 'es-419', gl: 'CO', ceid: 'CO:es-419' },
+'Chile': { hl: 'es-419', gl: 'CL', ceid: 'CL:es-419' },
+'Estados Unidos': { hl: 'en', gl: 'US', ceid: 'US:en' },
+'Brasil': { hl: 'pt-BR', gl: 'BR', ceid: 'BR:pt-419' }
+};
+var cfg = mapa[pais] || mapa['Argentina'];
+var u1 = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss/search?q=' + encodeURIComponent(busqueda) + '&hl=' + cfg.hl + '&gl=' + cfg.gl + '&ceid=' + cfg.ceid);
+var u2 = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.bing.com/news/search?format=rss&q=' + encodeURIComponent(busqueda));
+Promise.allSettled([fetch(u1).then(function(r) { return r.json(); }), fetch(u2).then(function(r) { return r.json(); })]).then(function(resultados) {
+try {
+var r1 = resultados[0];
+var r2 = resultados[1];
+var todas = [];
+if (r1.status === 'fulfilled' && r1.value.items) {
+todas = todas.concat(r1.value.items);
+}
+if (r2.status === 'fulfilled' && r2.value.items) {
+todas = todas.concat(r2.value.items);
+}
+if (!todas.length) {
+el.innerHTML = 'No encontré noticias de ' + busqueda;
+return;
+}
+todas.sort(function(a, b) {
+return new Date(b.pubDate) - new Date(a.pubDate);
+});
+if (mesSel) {
+var f = todas.filter(function(it) {
+return new Date(it.pubDate).getMonth() + 1 == parseInt(mesSel);
+});
+if (f.length) {
+todas = f;
+}
+}
+var vistas = {};
+var top = [];
+for (var i = 0; i < todas.length; i++) {
+var n = todas[i];
+var t = n.title.slice(0, 60);
+if (!vistas[t]) {
+vistas[t] = true;
+top.push(n);
+}
+if (top.length >= 10) {
+break;
+}
+}
+var html = 'Las 10 de ' + busqueda + ':\n\n';
+for (var j = 0; j < top.length; j++) {
+var fe = top[j].pubDate ? new Date(top[j].pubDate).toLocaleString('es-AR') : '';
+html += (j + 1) + '. ' + top[j].title + ' - ' + fe + '\nEntrar: ' + top[j].link + '\n\n';
+}
+el.innerHTML = html.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="color:#7aa2ff">Entrar</a>');
+window.hablar('Listo, estas son las 10 noticias de ' + busqueda + '.');
+} catch (e2) {}
+});
+} catch (e) {
+try {
+document.getElementById('resultadoNoticias').innerHTML = 'No pude buscar ahora, probá de nuevo.';
+} catch (e2) {}
+}
+};
+window.mostrarLogin = function() {
+try {
+var lb = document.getElementById('loginBox');
+if (lb) {
+lb.style.display = 'block';
+}
+var zc = document.getElementById('zonaChat');
+if (zc) {
+zc.style.display = 'none';
+}
+if (cuentaVal) {
+document.getElementById('loginEmail').value = cuentaVal.email || '';
+document.getElementById('loginNombre').value = cuentaVal.nombre || '';
+document.getElementById('loginFecha').value = cuentaVal.fecha || '';
+}
+} catch (e) {}
+};
+window.abrirLogin = function() {
+try {
+window.irASeccion('hablar');
+window.mostrarLogin();
+} catch (e) {}
+};
+window.mostrarChat = function() {
+try {
+var lb = document.getElementById('loginBox');
+if (lb) {
+lb.style.display = 'none';
+}
+var zc = document.getElementById('zonaChat');
+if (zc) {
+zc.style.display = 'block';
+}
+var g = '';
+try {
+g = localStorage.getItem('aelmia_chat_' + usuarioVal) || '';
+} catch (e2) {
+g = '';
+}
+if (g) {
+document.getElementById('chat').innerHTML = g;
+}
+} catch (e) {}
+};
+try {
+if (cuentaVal) {
+try {
+document.getElementById('loginEmail').value = cuentaVal.email || '';
+document.getElementById('loginNombre').value = cuentaVal.nombre || '';
+document.getElementById('loginFecha').value = cuentaVal.fecha || '';
+} catch (e2) {}
+} else {
+window.mostrarLogin();
+}
+} catch (e) {}
+window.guardarChat = function() {
+try {
+localStorage.setItem('aelmia_chat_' + usuarioVal, document.getElementById('chat').innerHTML);
+} catch (e) {}
+};
+window.convertirLinks = function(t) {
+try {
+if (!t) {
+return '';
+}
+if (t.indexOf('<a href') !== -1) {
+return t;
+}
+var p = String(t).split(/(https?:\/\/[^\s]+)/g);
+var o = '';
+for (var i = 0; i < p.length; i++) {
+var x = p[i];
+if (x.indexOf('http') === 0) {
+var u = x.replace(/[.,)]$/, '');
+o += '<br><a href="' + u + '" target="_blank" style="color:#7aa2ff;font-weight:bold">Entrar</a>';
+} else {
+o += x;
+}
+}
+return o;
+} catch (e) {
+return String(t || '');
+}
+};
+window.mostrarPanelAdmin = function() {
+try {
+var pa = document.getElementById('panelAdmin');
+if (pa) {
+pa.style.display = 'block';
+}
+window.irASeccion('hablar');
+if (esAdminVal) {
+var la = document.getElementById('loginAdmin');
+if (la) {
+la.style.display = 'none';
+}
+var zc = document.getElementById('zonaClave');
+if (zc) {
+zc.style.display = 'block';
+}
+var ec = document.getElementById('estadoClave');
+if (ec) {
+ec.innerText = claveGeminiVal ? 'Estado: Clave guardada' : 'Estado: Sin clave';
+}
+if (claveGeminiVal) {
+document.getElementById('clave').value = claveGeminiVal;
+}
+} else {
+var la2 = document.getElementById('loginAdmin');
+if (la2) {
+la2.style.display = 'block';
+}
+var zc2 = document.getElementById('zonaClave');
+if (zc2) {
+zc2.style.display = 'none';
+}
+}
+} catch (e) {}
+};
+window.verificarAdmin = function() {
+try {
+var v = document.getElementById('passAdmin').value.trim().toUpperCase();
+if (v === 'AELMIA2026') {
+esAdminVal = true;
+usuarioVal = 'Ismael';
+nombreRealVal = 'Ismael';
+cuentaVal = { email: 'ismael@aelmia.com', nombre: 'Ismael', fecha: '2000-01-01' };
+try {
+localStorage.setItem('aelmia_cuenta', JSON.stringify(cuentaVal));
+localStorage.setItem('aelmia_admin', 'si');
+} catch (e2) {}
+document.getElementById('nombreNav').innerText = 'Ismael - Admin';
+document.getElementById('loginAdmin').style.display = 'none';
+document.getElementById('zonaClave').style.display = 'block';
+window.mostrarChat();
+window.actualizarNavUsuario();
+if (window.mostrarBienvenidaUnica()) {
+document.getElementById('chat').innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + SALUDO_TXT + '</div>';
+window.guardarChat();
+}
+window.hablar(SALUDO_TXT);
+} else {
+window.hablar('Esa no es la clave.');
+}
+} catch (e) {}
+};
+window.elegirPlan = function(p) {
+try {
+window.irASeccion('hablar');
+setTimeout(function() {
+try {
+if (!cuentaVal) {
+window.mostrarLogin();
+window.hablar('Para elegir un plan, primero entrá con tu cuenta.');
+return;
+}
+if (p === 'gratis') {
+window.hablar('Genial, elegiste GRATIS.');
+}
+if (p === 'pro') {
+window.hablar('Genial, elegiste PRO.');
+}
+if (p === 'negocios') {
+window.hablar('Genial, elegiste NEGOCIOS. Decime: Soy un negocio.');
+}
+if (p === 'escuelas') {
+window.hablar('Genial, elegiste ESCUELAS. Decime: Soy una escuela.');
+}
+} catch (e2) {}
+}, 500);
+} catch (e) {}
+};
+window.guardarClave = function() {
+try {
+if (!esAdminVal) {
+window.hablar('Solo el administrador puede ver la clave.');
+return;
+}
+var c = document.getElementById('clave').value.trim();
+if (!c) {
+window.hablar('Pegá tu clave de Gemini.');
+return;
+}
+claveGeminiVal = c;
+try {
+localStorage.setItem('aelmia_clave', c);
+} catch (e2) {}
+document.getElementById('estadoClave').innerText = 'Estado: Clave guardada';
+window.hablar('Listo, clave guardada.');
+} catch (e) {}
+};
+window.verClave = function() {
+try {
+if (!esAdminVal) {
+return;
+}
+var el = document.getElementById('claveVisible');
+if (el.style.display === 'none') {
+el.style.display = 'block';
+el.innerText = claveGeminiVal ? 'Tu clave es: ' + claveGeminiVal : 'Sin clave.';
+} else {
+el.style.display = 'none';
+}
+} catch (e) {}
+};
+window.probarGeminiAhora = function() {
+try {
+var el = document.getElementById('resultadoPrueba');
+if (!el) {
+return;
+}
+el.innerText = 'Probando Google Streaming...\nModelo: ' + MODELO_GEMINI_VAL + '\nLlave larga: ' + (claveGeminiVal ? claveGeminiVal.length : '0') + ' empieza con: ' + (claveGeminiVal ? claveGeminiVal.slice(0, 4) : 'nada') + '\nEnviando: Respondé solo: CONECTADO...';
+window.preguntarGeminiStreaming('Respondé solo: CONECTADO', null, false).then(function(r) {
+try {
+if (r) {
+el.innerText += '\nResultado: ' + r + '\nESTADO: CONECTADO OK';
+} else {
+window.preguntarGeminiNormal('Respondé solo: CONECTADO', false).then(function(r2) {
+try {
+if (r2) {
+el.innerText += '\nResultado (modo normal): ' + r2 + '\nESTADO: CONECTADO OK (sin streaming)';
+} else {
+el.innerText += '\nResultado: ERROR\nError exacto: ' + (ultimoErrorGeminiVal || 'Google no devolvió texto.');
+}
+} catch (e2) {}
+});
+}
+} catch (e2) {}
+});
+} catch (e) {
+try {
+document.getElementById('resultadoPrueba').innerText += '\nError JS: ' + (e && e.message ? e.message : String(e));
+} catch (e2) {}
+}
+};
+window.entrarConCuenta = function(tipo) {
+try {
+var email = document.getElementById('loginEmail').value.trim();
+var nombre = document.getElementById('loginNombre').value.trim();
+var fecha = document.getElementById('loginFecha').value;
+if (!email || email.indexOf('@') === -1) {
+alert('Poné tu correo.');
+return;
+}
+if (!nombre) {
+alert('Poné tu nombre.');
+return;
+}
+if (!fecha) {
+alert('Poné tu fecha de nacimiento.');
+return;
+}
+nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
+cuentaVal = { email: email, nombre: nombre, fecha: fecha, tipo: tipo };
+usuarioVal = nombre;
+nombreRealVal = nombre;
+try {
+localStorage.setItem('aelmia_cuenta', JSON.stringify(cuentaVal));
+} catch (e2) {}
+window.guardarMemoria('Entró: ' + nombre);
+window.extraerAprendizaje('Soy ' + nombre);
+if (email.toLowerCase() === 'ismaelg7102@gmail.com' || email.toLowerCase() === 'ismael@aelmia.com' || localStorage.getItem('aelmia_admin') === 'si') {
+esAdminVal = true;
+try { localStorage.setItem('aelmia_admin', 'si'); } catch (e2) {}
+}
+window.actualizarNavUsuario();
+window.actualizarBienvenida();
+window.mostrarChat();
+bienvenidaMostradaVal = false;
+if (window.mostrarBienvenidaUnica()) {
+document.getElementById('chat').innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + SALUDO_TXT + '</div>';
+window.guardarChat();
+}
+window.encolarVoz(SALUDO_TXT, null);
+} catch (e) {}
+};
+window.cerrarSesion = function() {
+try {
+cuentaVal = null;
+usuarioVal = 'Invitado';
+nombreRealVal = '';
+esAdminVal = false;
+bienvenidaMostradaVal = false;
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoNombreLlamadaVal = false;
+try {
+localStorage.removeItem('aelmia_cuenta');
+localStorage.setItem('aelmia_admin', 'no');
+} catch (e2) {}
+window.actualizarNavUsuario();
+window.actualizarBienvenida();
+document.getElementById('chat').innerHTML = '';
+window.mostrarLogin();
+} catch (e) {}
+};
+window.salirAdmin = function() {
+try {
+esAdminVal = false;
+try {
+localStorage.setItem('aelmia_admin', 'no');
+} catch (e2) {}
+var pa = document.getElementById('panelAdmin');
+if (pa) {
+pa.style.display = 'none';
+}
+var cv = document.getElementById('claveVisible');
+if (cv) {
+cv.style.display = 'none';
+}
+document.getElementById('passAdmin').value = '';
+window.actualizarNavUsuario();
+window.hablar('Saliste de administrador.');
+} catch (e) {}
+};
+window.cambiarVoz = function() {
+try {
+conVozVal = !conVozVal;
+window.detenerVoz();
+var bv = document.getElementById('btnVoz');
+if (bv) {
+bv.innerHTML = conVozVal ? 'Sonido: ACTIVADO' : 'Sonido: SILENCIADO';
+}
+if (conVozVal) {
+window.hablar('Sonido activado');
+}
+} catch (e) {}
+};
+window.limpiarChat = function() {
+try {
+document.getElementById('chat').innerHTML = '';
+bienvenidaMostradaVal = false;
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoEleccionContactoVal = null;
+esperandoNombreLlamadaVal = false;
+try {
+localStorage.removeItem('aelmia_chat_' + usuarioVal);
+} catch (e2) {}
+try {
+localStorage.removeItem('aelmia_pasoCV');
+} catch (e2) {}
+try {
+localStorage.removeItem('aelmia_pasoNegocio');
+} catch (e2) {}
+try {
+localStorage.removeItem('aelmia_pasoEscuela');
+} catch (e2) {}
+window.hablar(SALUDO_TXT);
+} catch (e) {}
+};
+window.descargarChat = function() {
+try {
+var texto = document.getElementById('chat').innerText;
+var contenido = 'AELMIA - La Casa de LIBRE\nUsuario: ' + (nombreRealVal || usuarioVal) + '\n\n' + texto;
+var blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+var a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'AELMIA-conversacion.txt';
+a.click();
+window.hablar('Listo, te descargué el archivo.');
+setTimeout(function() {
+try {
+window.print();
+} catch (e2) {}
+}, 800);
+} catch (e) {}
+};
+window.verFotoGrande = function(src) {
+try {
+document.getElementById('modalImg').src = src;
+document.getElementById('modalFoto').style.display = 'flex';
+} catch (e) {}
+};
+window.grabarAudio = function() {
+try {
+window.desbloquearAudio();
+var btn = document.getElementById('btnMic');
+var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Rec) {
+window.hablar('Tu celu no deja grabar acá. Probá en Chrome, con https.');
+return;
+}
+if (!grabandoVal) {
+grabandoVal = true;
+btn.classList.add('grabando');
+window.hablar('Te escucho. Hablá tranquilo.');
+window.iniciarReconocimientoChat();
+} else {
+grabandoVal = false;
+btn.classList.remove('grabando');
+try {
+reconocimientoVal.stop();
+} catch (e2) {}
+}
+} catch (e) {}
+};
+window.iniciarReconocimientoChat = function() {
+try {
+var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Rec) {
+return;
+}
+reconocimientoVal = new Rec();
+reconocimientoVal.lang = 'es-AR';
+reconocimientoVal.interimResults = false;
+reconocimientoVal.continuous = true;
+reconocimientoVal.onresult = function(e) {
+try {
+var txt = e.results[e.results.length - 1][0].transcript;
+document.getElementById('texto').value = txt;
+window.preguntar();
+} catch (e2) {}
+};
+reconocimientoVal.onerror = function() {
+try {
+if (grabandoVal) {
+setTimeout(function() {
+try {
+if (grabandoVal) {
+window.iniciarReconocimientoChat();
+}
+} catch (e2) {}
+}, 700);
+} else {
+grabandoVal = false;
+try {
+document.getElementById('btnMic').classList.remove('grabando');
+} catch (e2) {}
+}
+} catch (e2) {}
+};
+reconocimientoVal.onend = function() {
+try {
+if (grabandoVal) {
+setTimeout(function() {
+try {
+if (grabandoVal) {
+window.iniciarReconocimientoChat();
+}
+} catch (e2) {}
+}, 400);
+} else {
+grabandoVal = false;
+try {
+document.getElementById('btnMic').classList.remove('grabando');
+} catch (e2) {}
+}
+} catch (e2) {}
+};
+try {
+reconocimientoVal.start();
+} catch (e2) {}
+} catch (e) {}
+};
+window.buscarNoticias = function(temaCrudo) {
+try {
+var tema = String(temaCrudo || '').trim();
+var mesDetectado = '';
+var meses = { 'enero': 1, 'febrero': 2, 'marzo': 3, 'abril': 4, 'mayo': 5, 'junio': 6, 'julio': 7, 'agosto': 8, 'septiembre': 9, 'octubre': 10, 'noviembre': 11, 'diciembre': 12 };
+for (var k in meses) {
+if (tema.toLowerCase().indexOf(k) !== -1) {
+mesDetectado = String(meses[k]);
+}
+}
+var mMes = tema.match(/mes\s*(\d+)/i);
+if (mMes) {
+mesDetectado = mMes[1];
+}
+tema = tema.replace(/quiero que me digas cual es la ultima noticia de/i, '').replace(/quiero ver las noticias de/i, '').replace(/dame las noticias de/i, '').replace(/noticias de/i, '').replace(/del mes \d+/gi, '').replace(/mes \d+/gi, '').replace(/enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre/gi, '').replace(/\?/g, '').trim();
+if (!tema || tema.length < 2) {
+tema = 'Argentina';
+}
+window.hablar('Dale, te abro Noticias y te busco las 10 de ' + tema + '...');
+var pn = document.getElementById('panelNoticias');
+if (pn) {
+pn.style.display = 'block';
+}
+if (mesDetectado) {
+document.getElementById('selMes').value = mesDetectado;
+}
+setTimeout(function() {
+try {
+window.buscarNoticiasOrdenadas();
+} catch (e2) {}
+}, 500);
+} catch (e) {}
+};
+window.buscarClima = function(cruda) {
+try {
+var ciudad = String(cruda || '').trim().replace(/clima en/i, '').replace(/clima de/i, '').replace(/clima/i, '').replace(/tiempo en/i, '').replace(/ahora/i, '').replace(/\?/g, '').trim();
+if (!ciudad || ciudad.length < 2) {
+ciudad = 'Córdoba';
+}
+window.hablar('Dale, ya te busco el clima de ' + ciudad + '...');
+fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(ciudad) + '&count=1&language=es&format=json').then(function(g) {
+try {
+return g.json();
+} catch (e2) {
+return null;
+}
+}).then(function(gd) {
+try {
+if (!gd || !gd.results || !gd.results.length) {
+window.hablar('No encontré la ciudad ' + ciudad + '.');
+return;
+}
+var lugar = gd.results[0];
+fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lugar.latitude + '&longitude=' + lugar.longitude + '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=auto').then(function(r) {
+try {
+return r.json();
+} catch (e2) {
+return null;
+}
+}).then(function(d) {
+try {
+if (!d || !d.current) {
+return;
+}
+var temp = d.current.temperature_2m;
+var hum = d.current.relative_humidity_2m;
+var viento = d.current.wind_speed_10m;
+var cod = d.current.weather_code;
+var est = cod == 0 ? 'Despejado' : cod < 3 ? 'Mayormente despejado' : cod < 50 ? 'Nublado' : cod < 70 ? 'Lluvia' : cod < 80 ? 'Lluvia fuerte' : 'Tormenta';
+window.hablar('En ' + lugar.name + ' ahora mismo hace ' + temp + ' grados, está ' + est + ', humedad ' + hum + '%, viento ' + viento + ' km/h.');
+} catch (e2) {}
+});
+} catch (e2) {}
+}).catch(function() {
+try {
+window.hablar('No pude buscar el clima ahora, probá de nuevo.');
+} catch (e2) {}
+});
+} catch (e) {
+window.hablar('No pude buscar el clima ahora, probá de nuevo.');
+}
+};
+window.buscarYouTube = function(tema) {
+try {
+var q = String(tema || '').trim();
+if (!q) {
+q = 'Top Hits Latinos Mix';
+}
+window.buscarMusicaYouTube(q);
+} catch (e) {}
+};
+window.generarImagen = function(pr, esPro) {
+try {
+var pf = String(pr || '').trim() + ', a color, alta calidad, hermoso, detallado';
+if (esPro) {
+pf += ', ultra alta calidad, 4K, PRO';
+}
+var url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(pf) + '?width=' + (esPro ? '1536' : '1024') + '&height=' + (esPro ? '1536' : '1024') + '&seed=' + Math.floor(Math.random() * 99999) + '&nologo=true';
+var id = 'img_' + Date.now();
+document.getElementById('chat').innerHTML += '<div class="msgLibre"><b>LIBRE:</b> Acá está tu imagen.</div><p id="' + id + '">Generando tu imagen...</p>';
+document.getElementById('chat').scrollTop = 99999;
+window.guardarChat();
+var img = new Image();
+img.onload = function() {
+try {
+var el = document.getElementById(id);
+if (el) {
+el.innerHTML = '<img class="fotoGrande" src="' + url + '" onclick="verFotoGrande(this.src)" alt="Imagen generada"><br><a href="' + url + '" download="imagen-aelmia.jpg" target="_blank" style="color:#7aa2ff">Descargar imagen</a>';
+}
+window.guardarChat();
+} catch (e2) {}
+};
+img.onerror = function() {
+try {
+var el2 = document.getElementById(id);
+if (el2) {
+el2.innerHTML = 'No pude generar la imagen, probá de nuevo en 5 segundos.';
+}
+} catch (e2) {}
+};
+img.src = url;
+} catch (e) {}
+};
+window.subirFotoChat = function(e) {
+try {
+var f = e.target.files[0];
+if (!f) {
+return;
+}
+var r = new FileReader();
+r.onload = function(ev) {
+try {
+var img = new Image();
+img.onload = function() {
+try {
+fotoOriginalVal = img;
+fotoEditorImgVal = img;
+document.getElementById('chat').innerHTML += '<div class="msgUser"><b>Tú:</b><br><img class="fotoGrande" src="' + ev.target.result + '" onclick="verFotoGrande(this.src)" alt="Tu foto"></div>';
+document.getElementById('chat').scrollTop = 99999;
+window.guardarChat();
+window.hablar('Ya tengo tu foto. Tocá Foto abajo y abrí el Editor.');
+var pe = document.getElementById('panelEditor');
+if (pe) {
+pe.style.display = 'block';
+}
+var el = document.getElementById('imgEditor');
+el.src = ev.target.result;
+el.style.display = 'block';
+} catch (e2) {}
+};
+img.src = ev.target.result;
+} catch (e2) {}
+};
+r.readAsDataURL(f);
+e.target.value = '';
+} catch (e) {}
+};
+window.aplicarFiltroFoto = function(tipo) {
+try {
+if (!fotoOriginalVal) {
+window.hablar('Tocá el clip y subí tu foto.');
+return;
+}
+var cv = document.getElementById('canvasFoto');
+var ctx = cv.getContext('2d');
+var maxW = 1200;
+var es = fotoOriginalVal.width > maxW ? maxW / fotoOriginalVal.width : 1;
+cv.width = Math.floor(fotoOriginalVal.width * es);
+cv.height = Math.floor(fotoOriginalVal.height * es);
+var filtro = 'none';
+if (tipo === 'cinematografico') {
+filtro = 'contrast(1.25) saturate(0.85) brightness(0.92) sepia(0.25)';
+} else if (tipo === 'vista aerea') {
+filtro = 'saturate(1.6) contrast(1.35)';
+} else if (tipo === 'super hd') {
+filtro = 'contrast(1.35) saturate(1.4)';
+} else if (tipo === '4k vivido') {
+filtro = 'contrast(1.4) saturate(1.7)';
+} else if (tipo === 'blanco y negro') {
+filtro = 'grayscale(1) contrast(1.15)';
+} else if (tipo === 'sepia') {
+filtro = 'sepia(0.9)';
+} else if (tipo === 'flash') {
+filtro = 'brightness(1.45)';
+} else {
+filtro = 'contrast(1.2) saturate(1.25)';
+}
+ctx.filter = filtro;
+ctx.drawImage(fotoOriginalVal, 0, 0, cv.width, cv.height);
+ctx.filter = 'none';
+fotoMejoradaURLVal = cv.toDataURL('image/jpeg', 0.92);
+document.getElementById('chat').innerHTML += '<div class="msgLibre"><b>LIBRE:</b> Acá tenés tu foto con efecto ' + tipo + '.<br><img class="fotoGrande" src="' + fotoMejoradaURLVal + '" onclick="verFotoGrande(this.src)" alt="Foto con efecto"><br><a href="' + fotoMejoradaURLVal + '" download="foto-aelmia.jpg" style="color:#7aa2ff">Descargar</a></div>';
+window.guardarChat();
+window.hablar('Acá te la devuelvo con efecto ' + tipo + '. ¿Te gusta?');
+} catch (e) {}
+};
+window.rapido = function(t) {
+try {
+if (!cuentaVal) {
+window.mostrarLogin();
+return;
+}
+document.getElementById('texto').value = t;
+window.preguntar();
+} catch (e) {}
+};
+window.preguntar = function() {
+try {
+if (!cuentaVal) {
+window.mostrarLogin();
+return Promise.resolve();
+}
+var m = '';
+try {
+m = document.getElementById('texto').value.trim();
+} catch (e2) {
+return Promise.resolve();
+}
+if (!m) {
+return Promise.resolve();
+}
+try {
+var sg = document.getElementById('sugerencias');
+if (sg) {
+sg.style.display = 'none';
+}
+} catch (e2) {}
+var chatEl = document.getElementById('chat');
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgUser"><b>Tú:</b> ' + m + '</div>';
+chatEl.scrollTop = 99999;
+}
+document.getElementById('texto').value = '';
+window.guardarChat();
+window.guardarMemoria(m);
+window.extraerAprendizaje(m);
+if (esperandoNombreLlamadaVal) {
+var nombreSolo2 = m.trim();
+if (nombreSolo2.length > 1 && nombreSolo2.toLowerCase().indexOf('cancelar') === -1) {
+esperandoNombreLlamadaVal = false;
+window.llamarContactoDirecto(nombreSolo2);
+return Promise.resolve();
+}
+esperandoNombreLlamadaVal = false;
+}
+if (esperandoAgendarPasoVal) {
+var cancelado2 = window.resetAgendarSiEsCancelacion(m);
+if (cancelado2) {
+window.hablar('Listo, cancelé el agendado. Te escucho normal, ¿qué querés hacer?');
+return Promise.resolve();
+}
+var okA2 = window.procesarAgendarPorVoz(m);
+if (okA2) {
+return Promise.resolve();
+}
+}
+if (esperandoEleccionContactoVal) {
+var okE2 = window.procesarEleccionContacto(m);
+if (okE2) {
+return Promise.resolve();
+}
+}
+var mlSimple2 = window.normalizarSinTildes(m);
+if (mlSimple2.indexOf('vaciar chat') !== -1 || mlSimple2.indexOf('limpiar chat') !== -1) {
+window.limpiarChat();
+return Promise.resolve();
+}
+if (mlSimple2.indexOf('limpiar memoria') !== -1) {
+window.limpiarMemoriaTotal();
+return Promise.resolve();
+}
+if (mlSimple2.indexOf('cancelar') !== -1 || mlSimple2.indexOf('salir') !== -1) {
+esperandoAgendarPasoVal = null;
+agendarNombreTempVal = '';
+esperandoEleccionContactoVal = null;
+esperandoNombreLlamadaVal = false;
+window.hablar('Listo, cancelé todo. Te escucho normal.');
+return Promise.resolve();
+}
+if (mlSimple2.indexOf('abrir admin') !== -1) {
+window.mostrarPanelAdmin();
+window.hablar('Acá está el panel secreto.');
+return Promise.resolve();
+}
+if (mlSimple2.indexOf('adiccion') !== -1 || mlSimple2.indexOf('droga') !== -1 || mlSimple2.indexOf('morir') !== -1 || mlSimple2.indexOf('matarme') !== -1 || mlSimple2.indexOf('suicidio') !== -1 || mlSimple2.indexOf('me siento mal') !== -1) {
+window.hablar('Gracias por decirlo, eso es muy valiente. Estoy acá con vos, no estás solo. Si es urgente, llamá al 911. Si te sentís muy mal, llamá gratis al 135 en Argentina.');
+return Promise.resolve();
+}
+if (claveGeminiVal) {
+var idS2 = 'chat-stream-' + Date.now();
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgLibre" id="' + idS2 + '"><b>LIBRE:</b> </div>';
+chatEl.scrollTop = 99999;
+}
+var buf = '';
+return window.preguntarGeminiStreaming(m, function(chunk, total) {
+try {
+var totalLimpio2 = window.ejecutarAccionDetectada(total);
+var el = document.getElementById(idS2);
+if (el) {
+el.innerHTML = '<b>LIBRE:</b> ' + totalLimpio2;
+}
+var c = document.getElementById('chat');
+if (c) {
+c.scrollTop = 99999;
+}
+buf += chunk;
+var idx = buf.lastIndexOf('. ');
+if (idx > 80) {
+var frase = buf.slice(0, idx + 1);
+buf = buf.slice(idx + 1);
+window.encolarVoz(frase, null);
+}
+} catch (e2) {}
+}, false).then(function(r) {
+try {
+if (r) {
+var rL = window.ejecutarAccionDetectada(r);
+if (buf.trim()) {
+window.encolarVoz(buf, null);
+}
+window.agregarMemoria('user', m);
+window.agregarMemoria('model', rL);
+window.guardarChat();
+return;
+}
+var elErr = document.getElementById(idS2);
+if (elErr) {
+elErr.innerHTML = '<b>LIBRE:</b> Error Google: ' + (ultimoErrorGeminiVal || 'sin respuesta. Tocá PROBAR GOOGLE AHORA para ver el error exacto.');
+}
+} catch (e2) {}
+});
+}
+window.hablar('Te escucho, contame un poco más, estoy acá con vos. Si querés llamar a alguien, decime a quién. Si querés música, decime qué querés escuchar.');
+return Promise.resolve();
+} catch (e) {
+return Promise.resolve();
+}
+};
+try {
+if (esAdminVal) {
+window.mostrarPanelAdmin();
+}
+} catch (e) {}
+try {
+window.actualizarEstadoMemoria();
+} catch (e) {}
+try {
+window.actualizarUIContactos();
+} catch (e) {}
+try {
+window.actualizarBienvenida();
+} catch (e) {}
+try {
+window.actualizarPlataformaUI();
+} catch (e) {}
+try {
+window.cargarVocesCompletas();
+} catch (e) {}
+try {
+if (window.speechSynthesis && window.speechSynthesis.getVoices) {
+vocesCargadasVal = window.speechSynthesis.getVoices();
+}
+} catch (e) {}
+</script>
+</body>
+</html>

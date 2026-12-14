@@ -3468,18 +3468,86 @@ ytPlayerVal.setVolume(100);
 };
 window.escucharOrb = function() {
 try {
-if (!orbActivoVal || hablandoAhoraVal) {
+if (!orbActivoVal || hablandoAhoraVal || orbProcesandoVal) {
 return;
 }
 if (orbReconocimientoVal) {
-window.setOrb(orbHablandoVal ? 'hablando' : 'escuchando');
-return;
+try { orbReconocimientoVal.abort(); } catch (e2) {}
+orbReconocimientoVal = null;
 }
 var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!Rec) {
 window.setOrb('idle');
 return;
 }
+window.setOrb('escuchando');
+orbReconocimientoVal = new Rec();
+orbReconocimientoVal.lang = 'es-ES';
+orbReconocimientoVal.interimResults = false;
+orbReconocimientoVal.continuous = false;
+orbReconocimientoVal.onresult = function(e) {
+try {
+var txt = e.results[e.results.length - 1][0].transcript;
+if (!txt || txt.trim().length < 2 || hablandoAhoraVal) {
+orbReconocimientoVal = null;
+if (orbActivoVal) setTimeout(window.escucharOrb, 300);
+return;
+}
+orbProcesandoVal = true;
+orbReconocimientoVal = null;
+window.bajarVolumenMusica();
+window.setOrb('pensando');
+var tr = document.getElementById('orbSoloTranscripcion');
+if (tr) tr.innerText = 'Tú: ' + txt;
+var chatEl = document.getElementById('chat');
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgUser"><b>Tú (voz):</b> ' + txt + '</div>';
+chatEl.scrollTop = 99999;
+}
+window.guardarChat();
+window.guardarMemoria(txt);
+window.extraerAprendizaje(txt);
+window.responderOrbAmplio(txt).then(function() {
+orbProcesandoVal = false;
+window.subirVolumenMusica();
+if (orbActivoVal && !hablandoAhoraVal && !colaVozVal.length) {
+setTimeout(window.escucharOrb, 500);
+}
+}).catch(function() {
+orbProcesandoVal = false;
+if (orbActivoVal && !hablandoAhoraVal) {
+setTimeout(window.escucharOrb, 600);
+}
+});
+} catch (e2) {
+orbProcesandoVal = false;
+orbReconocimientoVal = null;
+}
+};
+orbReconocimientoVal.onerror = function() {
+orbReconocimientoVal = null;
+if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
+setTimeout(window.escucharOrb, 700);
+}
+};
+orbReconocimientoVal.onend = function() {
+orbReconocimientoVal = null;
+if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
+setTimeout(window.escucharOrb, 400);
+}
+};
+orbReconocimientoVal.start();
+} catch (e) {
+orbReconocimientoVal = null;
+}
+};
+setInterval(function() {
+try {
+if (orbActivoVal && !hablandoAhoraVal && !orbProcesandoVal && !orbReconocimientoVal) {
+window.escucharOrb();
+}
+} catch (e) {}
+}, 1800);
 window.setOrb('escuchando');
 try {
 orbReconocimientoVal = new Rec();
@@ -4400,13 +4468,12 @@ localStorage.setItem('aelmia_cuenta', JSON.stringify(cuentaVal));
 } catch (e2) {}
 window.guardarMemoria('Entró: ' + nombre);
 window.extraerAprendizaje('Soy ' + nombre);
-esAdminVal = false;
-try {
-localStorage.setItem('aelmia_admin', 'no');
-} catch (e2) {}
+if (email.toLowerCase() === 'ismaelg7102@gmail.com' || email.toLowerCase() === 'ismael@aelmia.com' || localStorage.getItem('aelmia_admin') === 'si') {
+esAdminVal = true;
+try { localStorage.setItem('aelmia_admin', 'si'); } catch (e2) {}
+}
 window.actualizarNavUsuario();
 window.actualizarBienvenida();
-document.getElementById('panelAdmin').style.display = 'none';
 window.mostrarChat();
 bienvenidaMostradaVal = false;
 if (window.mostrarBienvenidaUnica()) {

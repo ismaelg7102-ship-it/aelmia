@@ -3484,7 +3484,7 @@ window.setOrb('escuchando');
 orbReconocimientoVal = new Rec();
 orbReconocimientoVal.lang = 'es-ES';
 orbReconocimientoVal.interimResults = false;
-orbReconocimientoVal.continuous = false;
+orbReconocimientoVal.continuous = true;
 orbReconocimientoVal.onresult = function(e) {
 try {
 var txt = e.results[e.results.length - 1][0].transcript;
@@ -3541,13 +3541,6 @@ orbReconocimientoVal.start();
 orbReconocimientoVal = null;
 }
 };
-setInterval(function() {
-try {
-if (orbActivoVal && !hablandoAhoraVal && !orbProcesandoVal && !orbReconocimientoVal) {
-window.escucharOrb();
-}
-} catch (e) {}
-}, 1800);
 window.construirContents = function(pregunta) {
 try {
 var hist = historialChatVal.slice(-20).map(function(m) {

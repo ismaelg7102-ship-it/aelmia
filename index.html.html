@@ -3473,15 +3473,17 @@ return;
 }
 var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!Rec) {
+var tr0 = document.getElementById('orbSoloTranscripcion');
+if (tr0) tr0.innerText = 'Este navegador no soporta voz. Probá en Chrome o Safari.';
 window.setOrb('idle');
 return;
 }
 window.setOrb('escuchando');
 var rec = new Rec();
 orbReconocimientoVal = rec;
-rec.lang = 'es-AR';
+rec.lang = 'es-ES';
 rec.interimResults = true;
-rec.continuous = false;
+rec.continuous = true;
 var textoFinal = '';
 var silencioTimer = null;
 
@@ -3493,7 +3495,7 @@ return;
 }
 orbProcesandoVal = true;
 orbReconocimientoVal = null;
-try { rec.stop(); } catch (e2) {}
+try { rec.abort(); } catch (e2) {}
 window.bajarVolumenMusica();
 window.setOrb('pensando');
 var tr = document.getElementById('orbSoloTranscripcion');
@@ -3510,12 +3512,12 @@ window.responderOrbAmplio(fraseLimpia).then(function() {
 orbProcesandoVal = false;
 window.subirVolumenMusica();
 if (orbActivoVal && !hablandoAhoraVal && !colaVozVal.length) {
-setTimeout(window.escucharOrb, 500);
+setTimeout(window.escucharOrb, 600);
 }
 }).catch(function() {
 orbProcesandoVal = false;
 if (orbActivoVal && !hablandoAhoraVal) {
-setTimeout(window.escucharOrb, 600);
+setTimeout(window.escucharOrb, 700);
 }
 });
 } catch (e2) {
@@ -3542,15 +3544,21 @@ if (tr && actual) tr.innerText = 'Tú: ' + actual;
 if (silencioTimer) clearTimeout(silencioTimer);
 silencioTimer = setTimeout(function() {
 if (actual.length >= 2) enviarFrase(actual);
-}, 1400);
+}, 1500);
 } catch (e2) {}
 };
 
-rec.onerror = function() {
+rec.onerror = function(ev) {
 if (silencioTimer) clearTimeout(silencioTimer);
 orbReconocimientoVal = null;
+var err = ev && ev.error ? ev.error : '';
+if (err === 'not-allowed' || err === 'audio-capture') {
+var trErr = document.getElementById('orbSoloTranscripcion');
+if (trErr) trErr.innerText = 'Micrófono bloqueado en Windows/Chrome (' + err + '). Revisá el permiso arriba.';
+return;
+}
 if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
-setTimeout(window.escucharOrb, 600);
+setTimeout(window.escucharOrb, 1200);
 }
 };
 
@@ -3562,7 +3570,7 @@ enviarFrase(textoFinal.trim());
 return;
 }
 if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
-setTimeout(window.escucharOrb, 350);
+setTimeout(window.escucharOrb, 1000);
 }
 };
 

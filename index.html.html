@@ -3915,11 +3915,10 @@ window.irASeccion('hablar');
 window.mostrarLogin();
 return;
 }
-if (orbActivoVal) {
-return;
-}
 orbActivoVal = true;
 orbProcesandoVal = false;
+hablandoAhoraVal = false;
+orbHablandoVal = false;
 orbReconocimientoVal = null;
 var mp = document.getElementById('modoPsico');
 if (mp) {
@@ -3936,15 +3935,9 @@ window.guardarChat();
 }
 var tr = document.getElementById('orbSoloTranscripcion');
 if (tr) {
-tr.innerText = 'LIBRE: ' + t;
+tr.innerText = 'Te escucho... Hablá ahora.';
 }
-window.hablarOrb(t, function() {
-try {
-if (orbActivoVal) {
 window.escucharOrb();
-}
-} catch (e2) {}
-});
 } catch (e) {}
 };
 window.cerrarEditor = function() {

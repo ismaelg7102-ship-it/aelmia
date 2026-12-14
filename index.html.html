@@ -3468,13 +3468,15 @@ ytPlayerVal.setVolume(100);
 };
 window.escucharOrb = function() {
 try {
-if (!orbActivoVal || hablandoAhoraVal || orbProcesandoVal || orbReconocimientoVal) {
-return;
+if (!orbActivoVal || hablandoAhoraVal || orbProcesandoVal) return;
+if (orbReconocimientoVal) {
+try { orbReconocimientoVal.abort(); } catch (e) {}
+orbReconocimientoVal = null;
 }
 var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+var tr = document.getElementById('orbSoloTranscripcion');
 if (!Rec) {
-var tr0 = document.getElementById('orbSoloTranscripcion');
-if (tr0) tr0.innerText = 'Este navegador no soporta voz. Probá en Chrome o Safari.';
+if (tr) tr.innerText = 'Este navegador no soporta voz. Probá en Chrome o Safari.';
 window.setOrb('idle');
 return;
 }
@@ -3483,94 +3485,68 @@ var rec = new Rec();
 orbReconocimientoVal = rec;
 rec.lang = 'es-ES';
 rec.interimResults = true;
-rec.continuous = true;
-var textoFinal = '';
-var silencioTimer = null;
+rec.continuous = false;
+var fraseCapturada = '';
 
-var enviarFrase = function(fraseLimpia) {
-try {
-if (silencioTimer) { clearTimeout(silencioTimer); silencioTimer = null; }
-if (!fraseLimpia || fraseLimpia.trim().length < 2 || hablandoAhoraVal || orbProcesandoVal) {
-return;
-}
-orbProcesandoVal = true;
-orbReconocimientoVal = null;
-try { rec.abort(); } catch (e2) {}
-window.bajarVolumenMusica();
-window.setOrb('pensando');
-var tr = document.getElementById('orbSoloTranscripcion');
-if (tr) tr.innerText = 'Tú: ' + fraseLimpia;
-var chatEl = document.getElementById('chat');
-if (chatEl) {
-chatEl.innerHTML += '<div class="msgUser"><b>Tú (voz):</b> ' + fraseLimpia + '</div>';
-chatEl.scrollTop = 99999;
-}
-window.guardarChat();
-window.guardarMemoria(fraseLimpia);
-window.extraerAprendizaje(fraseLimpia);
-window.responderOrbAmplio(fraseLimpia).then(function() {
-orbProcesandoVal = false;
-window.subirVolumenMusica();
-if (orbActivoVal && !hablandoAhoraVal && !colaVozVal.length) {
-setTimeout(window.escucharOrb, 600);
-}
-}).catch(function() {
-orbProcesandoVal = false;
-if (orbActivoVal && !hablandoAhoraVal) {
-setTimeout(window.escucharOrb, 700);
-}
-});
-} catch (e2) {
-orbProcesandoVal = false;
-orbReconocimientoVal = null;
-}
+rec.onstart = function() {
+if (tr) tr.innerText = '🎙️ Micrófono activo. Hablá ahora...';
 };
 
 rec.onresult = function(e) {
 try {
 if (hablandoAhoraVal || orbProcesandoVal) return;
-var parcial = '';
+var txt = '';
 for (var i = e.resultIndex; i < e.results.length; i++) {
-var t = e.results[i][0].transcript;
-if (e.results[i].isFinal) {
-textoFinal += ' ' + t;
-} else {
-parcial += t;
+txt += e.results[i][0].transcript;
 }
+fraseCapturada = txt.trim();
+if (tr && fraseCapturada) tr.innerText = 'Tú: ' + fraseCapturada;
+if (e.results[e.results.length - 1].isFinal && fraseCapturada.length >= 2) {
+orbProcesandoVal = true;
+orbReconocimientoVal = null;
+try { rec.stop(); } catch (e2) {}
+window.bajarVolumenMusica();
+window.setOrb('pensando');
+var chatEl = document.getElementById('chat');
+if (chatEl) {
+chatEl.innerHTML += '<div class="msgUser"><b>Tú (voz):</b> ' + fraseCapturada + '</div>';
+chatEl.scrollTop = 99999;
 }
-var actual = (textoFinal + ' ' + parcial).trim();
-var tr = document.getElementById('orbSoloTranscripcion');
-if (tr && actual) tr.innerText = 'Tú: ' + actual;
-if (silencioTimer) clearTimeout(silencioTimer);
-silencioTimer = setTimeout(function() {
-if (actual.length >= 2) enviarFrase(actual);
-}, 1500);
-} catch (e2) {}
+window.guardarChat();
+window.guardarMemoria(fraseCapturada);
+window.extraerAprendizaje(fraseCapturada);
+window.responderOrbAmplio(fraseCapturada).then(function() {
+orbProcesandoVal = false;
+window.subirVolumenMusica();
+if (orbActivoVal && !hablandoAhoraVal && !colaVozVal.length) {
+setTimeout(window.escucharOrb, 450);
+}
+}).catch(function() {
+orbProcesandoVal = false;
+if (orbActivoVal && !hablandoAhoraVal) {
+setTimeout(window.escucharOrb, 500);
+}
+});
+}
+} catch (e2) { orbProcesandoVal = false; }
 };
 
 rec.onerror = function(ev) {
-if (silencioTimer) clearTimeout(silencioTimer);
 orbReconocimientoVal = null;
 var err = ev && ev.error ? ev.error : '';
-if (err === 'not-allowed' || err === 'audio-capture') {
-var trErr = document.getElementById('orbSoloTranscripcion');
-if (trErr) trErr.innerText = 'Micrófono bloqueado en Windows/Chrome (' + err + '). Revisá el permiso arriba.';
+if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+if (tr) tr.innerText = '⚠️ Windows/Chrome bloqueó el micrófono (' + err + '). Revisá el permiso arriba.';
 return;
 }
 if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
-setTimeout(window.escucharOrb, 1200);
+setTimeout(window.escucharOrb, 500);
 }
 };
 
 rec.onend = function() {
-if (silencioTimer) clearTimeout(silencioTimer);
 orbReconocimientoVal = null;
-if (textoFinal.trim().length >= 2 && !orbProcesandoVal && !hablandoAhoraVal) {
-enviarFrase(textoFinal.trim());
-return;
-}
 if (orbActivoVal && !orbProcesandoVal && !hablandoAhoraVal) {
-setTimeout(window.escucharOrb, 1000);
+setTimeout(window.escucharOrb, 350);
 }
 };
 

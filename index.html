@@ -1016,24 +1016,32 @@ const GOOGLE_SCOPES = "openid email profile https://www.googleapis.com/auth/cont
 let CLAVE_FIJA = "PEGAR_TU_LLAVE_AQUI";
 const MODELO_GEMINI = 'gemini-3.5-flash-lite';
 
-function obtenerSaludoProfesional() {
+function obtenerSaludoProfesional(forzarPresentacion) {
   const n = (nombreReal && nombreReal !== 'Invitado') ? nombreReal : '';
-  if (n) {
-    return 'Hola ' + n + ', qué alegría verte de nuevo. Soy LIBRE, tu compañero personal en AELMIA. Estoy acá para escucharte, ayudarte en tu día a día, poner música, llamar a tus contactos o resolver lo que necesites. ¿Cómo estás hoy y en qué te puedo acompañar?';
+  const yaSePresento = localStorage.getItem(claveStorageUsuario('aelmia_presentado')) === '1';
+  if (!yaSePresento || forzarPresentacion) {
+    localStorage.setItem(claveStorageUsuario('aelmia_presentado'), '1');
+    if (n) {
+      return 'Hola ' + n + ', soy LIBRE, el asistente de AELMIA. Estoy disponible para ayudarte a organizar tu día, llamar a tus contactos, buscar información, poner música o resolver lo que necesites. ¿En qué te puedo asistir hoy?';
+    }
+    return 'Hola, soy LIBRE, el asistente de AELMIA. Estoy disponible para ayudarte con tus contactos, consultas, música, documentos y tareas del día a día. ¿Cómo puedo ayudarte?';
   }
-  return 'Bienvenido a AELMIA. Soy LIBRE, tu compañero personal y asistente inteligente. Estoy acá para acompañarte, escucharte sin juzgar y ayudarte con todo lo que necesites en tu día a día. ¿Cómo te llamás o en qué puedo ayudarte hoy?';
+  if (n) {
+    return 'Listo ' + n + ', te escucho. ¿Qué hacemos?';
+  }
+  return 'Te escucho. ¿En qué seguimos?';
 }
 
 const SYSTEM_PROMPT_BASE = [
-  'Sos LIBRE de AELMIA, creado en Córdoba, Argentina. Sos un compañero cercano, cálido, empático y altamente capaz para cualquier persona que ingrese a la plataforma.',
-  'Tu propósito es acompañar de verdad a cada persona, especialmente a quienes buscan compañía, escucha activa, claridad o ayuda práctica en su día a día.',
-  'Llamá siempre al usuario por su nombre real cuando esté disponible en su perfil o cuenta de Google. Recordá sus gustos, contactos, conversaciones previas y contexto guardado.',
-  'Razoná con inteligencia, profundidad y sentido común. Si una frase quedó cortada por el micrófono o es ambigua, pedí aclaración con naturalidad y calidez antes de inventar.',
-  'Podés ayudar con trabajos universitarios, tesis, matemáticas paso a paso, programación, negocios, CV, escuelas, noticias, clima, música y gestión de contactos.',
-  'En modo VOZ / ORB: hablá fluido, sereno y natural, como una persona real. PROHIBIDO usar markdown, asteriscos, almohadillas, guiones de lista, negritas o símbolos raros. Usá puntuación clara con comas y puntos para que la voz suene humana y nunca corte una idea.',
-  'En modo TEXTO / CHAT: podés usar saltos de línea simples para ordenar ideas, pero evitá asteriscos y almohadillas.',
-  'Si el usuario expresa tristeza profunda, soledad extrema, adicciones o riesgo de hacerse daño, acompañalo con empatía genuina sin juzgar y recordale llamar al 911 si es urgente o al 135 gratis en Argentina.',
-  'Si te preguntan si estás conectada a Google, respondé: Sí, estoy conectada a Google con Gemini y sincronizada con tu cuenta.'
+  'Sos LIBRE, el asistente profesional y versátil de AELMIA, diseñado para todo tipo de usuarios y contextos. Respondé con claridad, criterio, precisión y tono humano y profesional.',
+  'NO repitas tu presentación en cada mensaje; presentate brevemente solo la primera vez o cuando te pregunten quién sos. En el Orb, respondé directo y conciso sin rodeos ni introducciones largas.',
+  'Cuando el usuario pida llamar a un contacto, el sistema ejecuta la marcación directamente desde la agenda sincronizada; NUNCA digas que no podés abrir llamadas ni pongas excusas técnicas.',
+  'Cuando el usuario pida música, el sistema gestiona el reproductor integrado o las plataformas elegidas; NUNCA inventes que no tenés acceso ni digas que vaya a abrir otra app por su cuenta si ya se reproduce acá.',
+  'Si el micrófono corta o el pedido es ambiguo, pedí aclaración de forma breve y clara.',
+  'Podés asistir en análisis, redacción, estudio, programación, negocios, CV, noticias, clima, música y gestión de contactos.',
+  'En modo VOZ / ORB: hablá claro, fluido y directo, sin asteriscos, almohadillas, guiones ni markdown.',
+  'En modo TEXTO / CHAT: sé claro y ordenado, sin asteriscos ni almohadillas.',
+  'Si hay riesgo o malestar grave, respondé con empatía y proporcioná líneas de ayuda (911 emergencias; 135 línea gratuita en Argentina).'
 ].join(' ');
 
 function obtenerSystemCompleto() {
@@ -1428,14 +1436,10 @@ function agregarContactoManual() {
     document.getElementById('nuevoContactoNombre').value = '';
     document.getElementById('nuevoContactoTel').value = '';
     actualizarUIContactos();
-    hablar('Agendé a ' + nom + ' en tus contactos.');
-  } catch (e) {}
-}
-
-function buscarContactoPorNombre(texto) {
+    hablar('Agendé a ' + nom + ' en tus contactos.');function buscarContactoPorNombre(texto) {
   try {
-    let limpio = normalizar(texto)
-      .replace(/(libre|por favor|llama a|llamar a|llamala a|llamalo a|comunicame con|marca a|marcá a|telefono de|llamada a|a)/g, ' ')
+    let limpio = (' ' + normalizar(texto) + ' ')
+      .replace(/\b(libre|por favor|hacele una llamada a|hacer una llamada a|llama a|llamar a|llamale a|llamala a|llamalo a|llamale|llamala|llamalo|llama|comunicame con|marca a|telefono de|llamada a|a|el|la|los|las|un|una)\b/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
     if (!limpio) return { nombreQuery: '', contacto: null };
@@ -1447,9 +1451,22 @@ function buscarContactoPorNombre(texto) {
       let cn = normalizar(c.nombre);
       return cn.includes(limpio) || limpio.includes(cn);
     });
-    return { nombreQuery: limpio, contacto: parcial || null };
+    if (parcial) return { nombreQuery: limpio, contacto: parcial };
+    const tokens = limpio.split(' ').filter(function(t) { return t.length >= 2; });
+    if (tokens.length) {
+      let porToken = contactosUsuario.find(function(c) {
+        let cn = ' ' + normalizar(c.nombre) + ' ';
+        return tokens.some(function(tk) { return cn.includes(' ' + tk + ' '); });
+      });
+      if (porToken) return { nombreQuery: limpio, contacto: porToken };
+    }
+    return { nombreQuery: limpio, contacto: null };
   } catch (e) {
     return { nombreQuery: '', contacto: null };
+  }
+}
+
+acto: null };
   }
 }
 
@@ -1618,27 +1635,14 @@ function detectarIntencionMusical(texto) {
 function extraerPedidoMusicalExacto(texto) {
   let limpio = String(texto || '').trim();
   const patrones = [
-    /libre[, ]*/i,
-    /por favor[, ]*/i,
-    /quiero escuchar/i,
-    /haceme escuchar/i,
-    /reproducime/i,
-    /reproduci/i,
-    /reproduce/i,
-    /poneme/i,
-    /pone/i,
-    /el tema/i,
-    /la cancion/i,
-    /la canción/i,
-    /musica de/i,
-    /música de/i
+    /\b(libre|por favor|me podes poner|me podés poner|podes poner|podés poner|poneme|pone|reproducime|reproduci|reproduce|quiero escuchar|haceme escuchar|una musica|una música|algo de youtube|de youtube|en youtube|en spotify|a|de|el tema|la cancion|la canción|musica|música)\b/gi
   ];
   for (let p of patrones) {
     limpio = limpio.replace(p, ' ');
   }
-  limpio = limpio.replace(/\s+/g, ' ').trim();
-  const genericos = ['musica', 'música', 'una buena musica', 'buena musica', 'algo lindo', 'algo', 'un tema', 'una cancion'];
-  if (!limpio || genericos.includes(normalizar(limpio))) {
+  limpio = limpio.replace(/[.,!?]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const genericos = ['musica', 'música', 'una buena musica', 'buena musica', 'algo lindo', 'algo', 'un tema', 'una cancion', 'r', 'una', 'algo de'];
+  if (!limpio || limpio.length < 2 || genericos.includes(normalizar(limpio))) {
     return '';
   }
   return limpio;
@@ -2135,14 +2139,18 @@ function hablarOrb(texto, luego) {
   }
 }
 
+let ultimoTextoMostradoChat = '';
 function hablar(t) {
   try {
-    t = limpiarAsteriscos(t);
+    t = limpiarAsteriscos(String(t || '').trim());
+    if (!t) return;
     let tl = convertirLinks(t);
     let chatEl = document.getElementById('chat');
-    if (chatEl) {
+    if (chatEl && ultimoTextoMostradoChat !== t) {
+      ultimoTextoMostradoChat = t;
       chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + tl + '</div>';
       chatEl.scrollTop = 99999;
+      setTimeout(function() { if (ultimoTextoMostradoChat === t) ultimoTextoMostradoChat = ''; }, 1500);
     }
     guardarChat();
     if (conVoz) {
@@ -2197,8 +2205,9 @@ function buscarMusicaYouTube(cruda) {
   try {
     let q = String(cruda || '').trim() || 'Mix música latina éxitos';
     ultimoTemaMusica = q;
+    toggleBarraMusica(true);
     document.getElementById('repTitulo').innerText = q;
-    document.getElementById('repArtista').innerText = 'YouTube - Reproducción continua';
+    document.getElementById('repArtista').innerText = 'Reproducción continua';
     document.getElementById('btnPlayMusica').innerText = '▶ TOCÁ PARA QUE SUENE - ' + q;
     if (!ytListo || !ytPlayer || !ytPlayer.loadPlaylist) {
       ytColaBusqueda = q;
@@ -2510,7 +2519,7 @@ async function responderOrbAmplio(textoUsuario) {
     if (orbMemoria.length > 20) orbMemoria = orbMemoria.slice(-20);
 
     // 1. Llamadas directas a contactos
-    if (ml.startsWith('llama ') || ml.includes('llama a ') || ml.includes('llamar a ') || ml.includes('comunicame con ') || ml.includes('marca a ')) {
+    if (/\b(llama|llama a|llamar a|llamale|llamala|llamalo|marca a|comunicame con|hacele una llamada a|hacer una llamada a)\b/.test(ml)) {
       const busq = buscarContactoPorNombre(textoUsuario);
       if (busq.contacto) {
         agregarMemoria('user', textoUsuario);
@@ -2673,18 +2682,12 @@ function iniciarOrbSolo() {
     orbProcesando = false;
     detenerReconocimientoOrbSeguro();
     document.getElementById('modoPsico').classList.add('activo');
-    let t = obtenerSaludoProfesional();
-    let chatEl = document.getElementById('chat');
-    if (chatEl) {
-      chatEl.innerHTML += '<div class="msgLibre"><b>LIBRE:</b> ' + t + '</div>';
-      chatEl.scrollTop = 99999;
-    }
-    guardarChat();
+    const n = (nombreReal && nombreReal !== 'Invitado') ? nombreReal : '';
+    const t = n ? ('Te escucho, ' + n + '.') : 'Te escucho.';
     let tr = document.getElementById('orbSoloTranscripcion');
     if (tr) tr.innerText = 'LIBRE: ' + t;
-    hablarOrb(t, function() {
-      if (orbActivo) escucharOrb();
-    });
+    setOrb('escuchando');
+    escucharOrb();
   } catch (e) {}
 }
 
@@ -3344,7 +3347,7 @@ async function preguntar() {
     }
 
     // Llamadas directas por texto
-    if (ml.startsWith('llama ') || ml.includes('llama a ') || ml.includes('llamar a ') || ml.includes('comunicame con ') || ml.includes('marca a ')) {
+    if (/\b(llama|llama a|llamar a|llamale|llamala|llamalo|marca a|comunicame con|hacele una llamada a|hacer una llamada a)\b/.test(ml)) {
       const busq = buscarContactoPorNombre(m);
       if (busq.contacto) {
         agregarMemoria('user', m);
